@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Management</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/admin/courseGraph.js"></script>
+     <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="admin-container">
+        <div class="sidebar ">
+            <%-include('adminSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="row-container">
+                        <div class="course-insight card">
+                            <h4>Course Insight</h4>
+                            <div id="courseChart"></div>
+                        </div>
+                        <div class="attendance-graph card">
+                            <h4>Create course for academy</h4>
+                            <form id="create-course">
+                                <div class="admin-field">
+                                    <label for="courseName">Course Name</label>
+                                    <input type="text" name="courseName" id="courseName" placeholder="eg. CS">
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="programLevel">Program Level</label>
+                                        <select name="programLevel" id="programLevel">
+                                            <option value="UG">UG</option>
+                                            <option value="PG">PG</option>
+                                            <option value="PhD">PhD</option>
+                                            <option value="Diploma">Diploma</option>
+                                        </select>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="degreeType">Degree Type</label>
+                                        <input type="text" name="degreeType" id="degreeType" placeholder="eg.BSc.CS">
+                                    </div>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="duration">Duration</label>
+                                        <select name="duration" id="duration">
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5</option>
+                                        </select>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="totalSeats">Total Seats</label>
+                                        <input type="number" name="totalSeats" id="totalSeats" placeholder="Eg.100">
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <button type="submit" class="panel-button">Create Course</button>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="row-container">
+                        <div class="topper-card card">
+                            <h4>Courses </h4>
+                            <table id="topper-table">
+
+                                <tr class="table-head">
+                                    <th>Course Name</th>
+                                    <th>Program Level</th>
+                                    <th>Degree</th>
+                                    <th>Duration</th>
+                                    <th>Total Seats</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                                <% courses.forEach(course=> { %>
+                                    <% course.program.forEach(program=> { %>
+                                        <% program.degree.forEach(degree=> { %>
+                                            <tr>
+                                                <td>
+                                                    <%= course.courseName %>
+                                                </td>
+                                                <td>
+                                                    <%= program.programLevel %>
+                                                </td>
+                                                <td>
+                                                    <%= degree.degreeType %>
+                                                </td>
+                                                <td>
+                                                    <%= degree.duration %> Years
+                                                </td>
+                                                <td>
+                                                    <%= degree.totalSeats %>
+                                                </td>
+                                                <td>
+                                                    <%= degree.status %>
+                                                </td>
+                                                <td rowspan="2" class="course-action">
+                                                    <% if (degree.status==="Active" ) { %>
+
+                                                        <button type="button" class="buttons deactivate-btn"
+                                                            data-id="<%= degree._id %>"
+                                                            data-course-name="<%= course.courseName %>"
+                                                            data-program-level="<%= program.programLevel %>"
+                                                            data-degree-type="<%= degree.degreeType %>"
+                                                            data-duration="<%= degree.duration %>"
+                                                            data-total-seats="<%= degree.totalSeats %>">
+                                                            Deactivate</button>
+
+                                                        <% } else { %>
+
+                                                            <button type="button" class="buttons activate-btn"
+                                                                data-id="<%= degree._id %>"
+                                                                data-course-name="<%= course.courseName %>"
+                                                                data-program-level="<%= program.programLevel %>"
+                                                                data-degree-type="<%= degree.degreeType %>"
+                                                                data-duration="<%= degree.duration %>"
+                                                                data-total-seats="<%= degree.totalSeats %>">
+                                                                Activate</button>
+
+                                                            <% } %>
+                                                                <button class="buttons edit-btn"
+                                                                    data-course-name="<%= course.courseName %>"
+                                                                    data-program-level="<%= program.programLevel %>"
+                                                                    data-degree-type="<%= degree.degreeType %>"
+                                                                    data-duration="<%= degree.duration %>"
+                                                                    data-total-seats="<%= degree.totalSeats %>">
+                                                                    Update
+                                                                </button>
+                                                </td>
+                                            </tr>
+                                            <% }) %>
+                                                <% }) %>
+                                                    <% }) %>
+                            </table>
+                            <div class="pagination">
+
+                                <% if(currentPage> 1){ %>
+
+                                    <a href="/admin/course?page=<%= currentPage - 1 %>">
+                                        Prev
+                                    </a>
+
+                                    <% } %>
+
+                                        <% for(let i=1; i <=totalPagesCourse; i++){ %>
+
+                                            <a href="/admin/course?page=<%= i %>"
+                                                class="<%= currentPage === i ? 'active-page' : '' %>">
+                                                <%= i %>
+                                            </a>
+
+                                            <% } %>
+
+                                                <% if(currentPage < totalPagesCourse){ %>
+
+                                                    <a href="/admin/course?page=<%= currentPage + 1 %>">
+                                                        Next
+                                                    </a>
+
+                                                    <% } %>
+
+                            </div>
+                        </div>
+                        <%-include('activity.ejs') %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="chartData" type="application/json">
+<%- JSON.stringify(chartData) %>
+</script>
+</body>
+<script>
+    let editCourseId = null;
+    document.querySelectorAll(".activate-btn, .deactivate-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+
+            const statusbtn = button.dataset.id;
+            const courseName = button.dataset.courseName;
+            const programLevel = button.dataset.programLevel;
+            const degreeType = button.dataset.degreeType;
+            const duration = button.dataset.duration;
+            const totalSeats = button.dataset.totalSeats;
+            const newStatus = button.classList.contains("activate-btn") ? "Active" : "Deactive";
+            console.log(newStatus)
+            const res = await fetch(`/admin/course-status/${statusbtn}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ courseName, programLevel, degreeType, duration, totalSeats, status: newStatus })
+            });
+
+            if (res.ok) {
+                alert(newStatus === "Active" ? "Activate" : "Deactivate");
+
+            } else {
+                alert("Failed to update status");
+            }
+        })
+    })
+
+    document.querySelectorAll(".edit-btn").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            editCourseId = button.dataset.id;
+
+            document.getElementById('courseName').value =
+                button.dataset.courseName;
+
+            document.querySelector('[name="programLevel"]').value =
+                button.dataset.programLevel;
+
+            document.getElementById("degreeType").value =
+                button.dataset.degreeType;
+
+            document.querySelector('[name="duration"]').value =
+                button.dataset.duration;
+            document.getElementById("totalSeats").value =
+                button.dataset.totalSeats;
+
+            document.querySelector("#create-course button")
+                .textContent = "Update Course";
+        });
+
+    });
+    document.getElementById("create-course").addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target)
+        const courseName = formData.get("courseName")
+        const programLevel = formData.get("programLevel")
+        const degreeType = formData.get("degreeType")
+        const duration = formData.get("duration")
+        const totalSeats = formData.get("totalSeats")
+        let url = "/admin/create-course";
+        let method = "POST";
+        if (editCourseId) {
+            url = `/admin/update-course/${editCourseId}`;
+            method = "PUT"
+        }
+        try {
+            const res = await fetch(url, {
+                method,
+                headers: { "Content-type": "application/json" },
+                body: JSON.stringify({ courseName, programLevel, degreeType, duration, totalSeats })
+            })
+            if (res.ok) {
+                const data = await res.text();
+                alert(editCourseId ? "Course Updated" : "Course Created");
+            } else {
+                alert("error")
+            }
+        } catch (error) {
+            alert("Something went wrong")
+        }
+    })
+</script>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar card">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <h2>HoD Dashboard</h2>
+                        <div class="admin-info">
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Students</h2>
+                                    <h3>
+                                        <%=totalStudents %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo1">
+                                    <img src="/assets/icon/students.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Teacher</h2>
+                                    <h3>
+                                        <%=totalFaculty %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo2">
+                                    <img src="/assets/icon/teachers.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Earning</h2>
+                                    <h3>$19.3k</h3>
+                                </div>
+                                <div class="info-logo logo3">
+                                    <img src="/assets/icon/earning.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Classrooms</h2>
+                                    <h3>25</h3>
+                                </div>
+                                <div class="info-logo logo4">
+                                    <img src="/assets/icon/classroom.svg" alt="student">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row-container">
+                        <div class="student-performace card">
+                            <h4>Student Performance</h4>
+                        </div>
+                        <div class="attendance-graph card">
+                            <h4>Attendance</h4>
+                        </div>
+                    </div>
+                    <div class="row-container">
+                        <div class="topper-card card">
+                            <h4>Top Students</h4>
+                            <table id="topper-table" content="1">
+                                <tr>
+                                    <th>Sr.no</th>
+                                    <th>Student's Name</th>
+                                    <th>Roll No</th>
+                                    <th>Total Marks</th>
+                                    <th>Percent</th>
+                                    <th>Year</th>
+                                    <th>Course</th>
+                                </tr>
+                            </table>
+                        </div>
+                        <%-include('activity.ejs') %>
+                    </div>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>

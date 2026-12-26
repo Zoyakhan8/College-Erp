@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="student-container">
+        <div class="form">
+            <div class="instruction">
+                <h1>Enter your details</h1>
+                <p>Enter your details below to quickly access your report card. Make
+                    sure the information is correct to retrieve your marks without errors.</p>
+            </div>
+            <form class="student-form" id="details" method="post" action="/student/result">
+                <label for="name">Enter your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your Name" required>
+                <label for="name">Enter your Rollno</label>
+                <input type="text" id="rollno" name="rollno" placeholder="Enter your Rollno" required>
+                <button class="button" type="submit">Submit</button>
+            </form>
+        </div>
+        <div class="display">
+            <div class="display-result">
+                <h2>-Subject Result-</h2>
+                <table class="table" id="subjectTable"></table>
+            </div>
+
+            <div class="display-result">
+                <h2>-Overall Result-</h2>
+                <table class="table" id="overallTable"></table>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    const form = document.querySelector(".form")
+    const display = document.querySelector(".display")
+    document.getElementById("details").addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const stname = formData.get("name");
+        const strollNo = formData.get("rollno")
+        try {
+            const res = await fetch("/student/result", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ stname, strollNo })
+            })
+            if (res.ok) {
+                const data = await res.json();
+                console.log(data);
+                alert("Student's Details Submitted successfully")
+                const subjectTable = document.getElementById("subjectTable");
+                const overallTable = document.getElementById("overallTable");
+
+                subjectTable.innerHTML = `
+            <tr>
+                <th class="table-heading">Subject</th>
+                <th class="table-heading">Marks</th>
+            </tr>
+        `;
+
+                for (let subject in data.marks) {
+                    subjectTable.innerHTML += `
+                <tr>
+                    <td class="table-data">${subject}</td>
+                    <td class="table-data">${data.marks[subject]}</td>
+                </tr>
+            `;
+                }
+
+                overallTable.innerHTML = `
+            <tr>
+                <th class="table-heading">Name</th>
+                <th class="table-heading">Roll No</th>
+                <th class="table-heading">Total Marks</th>
+                <th class="table-heading">Grade</th>
+            </tr>
+            <tr>
+                <td class="table-data">${data.stname}</td>
+                <td class="table-data">${data.strollNo}</td>
+                <td class="table-data">${data.grades.totalMarks}/300</td>
+                <td class="table-data">${data.grades.grade}</td>
+            </tr>
+        `;
+
+                // ===== ALERT FIRST =====
+                alert("Result Loaded");
+                form.style.transform = "translateX(-100%)";
+                form.style.zIndex = "2"
+                display.style.transform = "translateX(-25%)";
+                display.style.right = "0%"
+                display.style.zIndex = "1"
+            } else {
+                const errorMessage = await res.text();
+                alert(errorMessage)
+                event.target.reset()
+            }
+        } catch (error) {
+            alert(error)
+        }
+    })
+</script>
+
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="admin-container ">
+        <div class="sidebar ">
+            <%-include('adminSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="topper-card enrollment-container card">
+                        <h4>Enrollment</h4>
+                        <table id="topper-table" content="1">
+                            <tr>
+                                <th>Sr.no</th>
+                                <th>Enrollment No</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                            </tr>
+                            <% enrollments.forEach((enroll,index)=>{ %>
+                                <tr>
+                                    <td>
+                                        <%= index + 1 %>
+                                    </td>
+                                    <td>
+                                        <%= enroll.enrollment_id %>
+                                    </td>
+                                    <% enroll.applicant.courseEnroll.forEach(c=> { %>
+                                        <td>
+                                            <%= c.degreeType %>-<%= c.course_id.courseName %>
+                                        </td>
+                                        <td>
+                                            <%= c.year %>
+                                        </td>
+                                        <% }) %>
+                                            <td>
+                                                <button class="buttons view" data-modal="modal-<%= enroll._id %>"
+                                                    type="button">View</button>
+                                            </td>
+                                            <td>
+                                                <%= enroll.status%>
+                                            </td>
+                                </tr>
+                                <% }) %>
+
+
+                        </table>
+                        <div class="pagination">
+
+                            <% if(currentPage> 1){ %>
+
+                                <a href="/admin/enrollment?page=<%= currentPage - 1 %>">
+                                    Prev
+                                </a>
+
+                                <% } %>
+
+                                    <% for(let i=1; i <=totalPages; i++){ %>
+
+                                        <a href="/admin/enrollment?page=<%= i %>"
+                                            class="<%= currentPage === i ? 'active-page' : '' %>">
+                                            <%= i %>
+                                        </a>
+
+                                        <% } %>
+
+                                            <% if(currentPage < totalPages){ %>
+
+                                                <a href="/admin/enrollment?page=<%= currentPage + 1 %>">
+                                                    Next
+                                                </a>
+
+                                                <% } %>
+
+                        </div>
+                        <div class="attendance-modal-overlay">
+                            <div class="attendance-modal">
+                                <div class="review-container card">
+                                    <% enrollments.forEach((enroll,index)=>{ %>
+                                        <div class="review-header">
+                                            <div>
+                                                <h1>Application Review</h1>
+                                                <p>
+                                                    <%=enroll.enrollment_id %>
+                                                </p>
+                                            </div>
+
+                                            <div class="status-box">
+                                                <button class="buttons" type="button"
+                                                    onclick=backBtn(this)>X</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Personal Details -->
+                                        <section class="review-card">
+                                            <h2>Personal Details</h2>
+
+                                            <div class="review-grid">
+                                                <div class="review-item">
+                                                    <label>Name</label>
+                                                    <p>
+                                                        <%=enroll.applicant.name %>
+                                                    </p>
+                                                </div>
+
+                                                <div class="review-item">
+                                                    <label>Gender</label>
+                                                    <p>
+                                                        <%=enroll.applicant.gender %>
+                                                    </p>
+                                                </div>
+
+                                                <div class="review-item">
+                                                    <label>Date of Birth</label>
+                                                    <p>
+                                                        <%=enroll.applicant.dob %>
+                                                    </p>
+                                                </div>
+
+                                                <div class="review-item">
+                                                    <label>Phone</label>
+                                                    <p>
+                                                        <%=enroll.applicant.phoneNumber %>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </section>
+
+                                        <!-- Address -->
+                                        <section class="review-card">
+                                            <h2>Correspondence Address</h2>
+                                            <% enroll.applicant.correspondence.forEach((c,index)=>{ %>
+                                                <div class="review-grid">
+                                                    <div class="review-item">
+                                                        <label>Address</label>
+                                                        <p>
+                                                            <%=c.addressLine1 %>,
+                                                                <%=c.area %>,
+                                                                    <%=c.landMark %>,
+                                                                        <%=c.district %>
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="review-item">
+                                                        <label>City</label>
+                                                        <p>
+                                                            <%=c.city %>
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="review-item">
+                                                        <label>State</label>
+                                                        <p>
+                                                            <%=c.state %>
+                                                        </p>
+                                                    </div>
+
+                                                    <div class="review-item">
+                                                        <label>PIN Code</label>
+                                                        <p>
+                                                            <%=c.pincode %>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                        </section>
+                                        <% }) %>
+                                            <!-- Qualification -->
+                                            <section class="review-card">
+                                                <h2>Qualification Details</h2>
+
+                                                <table class="review-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Qualification</th>
+                                                            <th>Board</th>
+                                                            <th>Year</th>
+                                                            <th>Percentage</th>
+                                                        </tr>
+                                                    </thead>
+
+                                                    <tbody>
+                                                        <% enroll.applicant.qualification.forEach((q,index)=>{ %>
+                                                            <tr>
+                                                                <td>
+                                                                    <%=q.qualify %>
+                                                                </td>
+                                                                <td>
+                                                                    <%=q.examAuthority %>
+                                                                </td>
+                                                                <td>
+                                                                    <%=q.passYear %>
+                                                                </td>
+                                                                <td>
+                                                                    <%=q.percentage %>
+                                                                </td>
+                                                            </tr>
+                                                            <% }) %>
+                                                    </tbody>
+                                                </table>
+                                            </section>
+
+                                            <!-- Documents -->
+                                            <section class="review-card">
+                                                <h2>Uploaded Documents</h2>
+
+                                                <div class="document-grid">
+
+                                                    <div class="document-card">
+                                                        <h3>10th Marksheet</h3>
+                                                        <button>View</button>
+                                                    </div>
+
+                                                    <div class="document-card">
+                                                        <h3>12th Marksheet</h3>
+                                                        <button>View</button>
+                                                    </div>
+
+                                                    <div class="document-card">
+                                                        <h3>Aadhaar Card</h3>
+                                                        <button>View</button>
+                                                    </div>
+
+                                                </div>
+                                            </section>
+
+                                            <!-- Verification -->
+                                            <section class="review-card">
+                                                <h2>Verification</h2>
+                                                <form id="enroll-remark">
+                                                    <input type="hidden" class="enrollmentId" name="enrollmentId"
+                                                        value="<%= enroll.enrollment_id %>">
+                                                    <label for="status">Status</label>
+                                                    <select id="status" name="status">
+                                                        <option value="Pending">Pending</option>
+                                                        <option value="Approved">Approved</option>
+                                                        <option value="Rejected">Rejected</option>
+                                                    </select>
+                                                    <button class="buttons" type="submit">Submit </button>
+                                                </form>
+                                                <div class="overlay" style="display: none;">
+                                                    <form id="reason-box" class="reason-box-container">
+                                                        <div class="reject-field">
+                                                            <label for="reason">Reason</label>
+                                                            <textarea id="reason" name="reason"
+                                                                placeholder="Enter rejection reason"></textarea>
+                                                            <div class="button-option">
+                                                                <button class="buttons" type="submit">Submit </button>
+                                                                <button class="buttons" type="button"
+                                                                    onclick=cancelBtn(this)>Cancel</button>
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </section>
+                                            <% }) %>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    const overlays = document.querySelector(".attendance-modal-overlay")
+    document.querySelectorAll(".view").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = btn.dataset.modal;
+            overlays.classList.add("active");
+        });
+    });
+    const reasonBox = document.querySelector(".reject-field")
+    const cancelBtn = async (button) => {
+        document.querySelector(".overlay").style.display = "none"
+    }
+    const backBtn = async (button) => {
+        overlays.classList.remove("active");
+    }
+    const data = {};
+    let selectedData = {}
+    document.getElementById("reason-box").addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const reason = formData.get("reason")
+        await sendData({ ...selectedData, reason })
+        document.querySelector(".overlay").style.display = "none"
+    })
+    document.getElementById("enroll-remark").addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const enrollment_id = formData.get("enrollmentId");
+        const status = formData.get("status")
+        console.log(enrollment_id, status, "hh")
+        if (status === "Rejected") {
+            selectedData = {
+                enrollment_id,
+                status
+            };
+            console.log(document.querySelector(".overlay"))
+            document.querySelector(".overlay").style.display = "block"
+            return
+        }
+        document.querySelector(".overlay").style.display = "none"
+        await sendData({ enrollment_id, status, reason: "" })
+    })
+    const sendData = async (data) => {
+        try {
+            console.log(data)
+            const res = await fetch("/admin/enrollment-remark", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+            if (res.ok) {
+                const message = await res.text();
+                alert(message)
+                reasonBox.style.display = "none";
+            } else {
+                const errorMessage = await res.text();
+                alert(errorMessage)
+            }
+        } catch (error) {
+            alert(error)
+        }
+    }
+</script>
+
+</html>

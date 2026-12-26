@@ -1,0 +1,93 @@
+<div class="account-row-container">
+    <div class="student-card card details-card" id="details-card">
+        <div class="form-head">
+            <img src="/assets/user.png" alt="">
+            <h2> 1. Register your details</h2>
+        </div>
+        <form id="personal-form">
+            <div class="input-groups">
+                <div class="admin-field">
+                    <label for="firstname">Enter Your First name</label>
+                    <input type="text" id="firstname" name="firstname" placeholder="Enter your first name" required>
+                </div>
+                <div class="admin-field">
+                    <label for="middlename">Enter Your Middle name</label>
+                    <input type="text" id="middlename" name="middlename" placeholder="Enter your middle name" required>
+                </div>
+            </div>
+            <div class="admin-field">
+                <label for="lastname">Enter Your Last name</label>
+                <input type="text" id="lastname" name="lastname" placeholder="Enter your last name" required>
+            </div>
+            <div class="admin-field">
+                <label for="gender">Select your gender</label>
+                <label>
+                    <input type="radio" name="gender" value="Male" required>
+                    Male
+                </label>
+                <label>
+                    <input type="radio" name="gender" value="Female">
+                    Female
+                </label>
+            </div>
+            <div class="input-groups">
+                <div class="admin-field">
+                    <label for="dob">Enter Your Dob</label>
+                    <input type="date" id="dob" name="dob" placeholder="Enter your Dob" required>
+                </div>
+                <div class="admin-field">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input type="tel" name="phoneNumber" min="0">
+                </div>
+            </div>
+            <div class="admin-field">
+                <button class="button" id="submit-button" type="save">Save</button>
+            </div>
+        </form>
+    </div>
+    <div class="student-card card disabled-card " id="qualification-card">
+        <div class="form-head">
+            <img src="/assets/graduation.png" alt="">
+            <h2> 2.Qualification details</h2>
+        </div>
+        <form id="qualification-form">
+            <div class="admin-field">
+                <label for="highestQualification">Highest Qualification</label>
+                <select name="highestQualification" required>
+                    <option value="">Select</option>
+                    <option value="Bachelors">Bachelors</option>
+                    <option value="Masters">Masters</option>
+                    <option value="MPhil">M.Phil</option>
+                    <option value="PhD">PhD</option>
+                </select>
+            </div>
+            <div class="input-groups">
+                <div class="admin-field">
+                    <label for="degreeName">Degree Name</label>
+                    <input type="text" name="degreeName" placeholder="MSc Computer Science" required>
+                </div>
+                <div class="admin-field">
+                    <label for="specialization">Specialization</label>
+                    <input type="text" name="specialization" placeholder="Artificial Intelligence">
+                </div>
+            </div>
+            <div class="input-groups">
+                <div class="admin-field">
+                    <label for="passingYear">Passing Year</label>
+                    <input type="number" name="passingYear" min="1980">
+                </div>
+                <div class="admin-field">
+                    <label for="score">Percentage / CGPA</label>
+                    <input type="text" name="score">
+                </div>
+                <div class="admin-field">
+                    <label for="experience">Teaching Experience (Years)</label>
+                    <input type="number" name="experience" min="0">
+                </div>
+            </div>
+            <div class="admin-field">
+                <button class="button" id="submit-button" type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>

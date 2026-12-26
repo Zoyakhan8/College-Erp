@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Details</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="admin-container">
+        <div class="sidebar ">
+            <%-include('adminSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="row-container">
+                        <div class="student-performace card">
+                            <h4>Teacher Details</h4>
+                            <% departments.forEach((department,index)=>{ %>
+                                <h5>Department of <%= department.courseName %></h5>
+                                        <table id="topper-table">
+                                            <tr>
+                                                <th>Sr.no</th>
+                                                <th>Faculty No</th>
+                                                <th>Faculty Name</th>
+                                                <th>Faculty Gender</th>
+                                                <th>Faculty Age</th>
+                                                <th>Faculty Role</th>
+                                                <th>Faculty Qualification</th>
+                                                <th>Status</th>
+                                                <th>Joining Date</th>
+                                            </tr>
+
+                                        </table>
+                             <%}) %>
+                        </div>
+                        <div class="attendance-graph card">
+                            <h4>Head of Department Invitation</h4>
+                            <form id="invite-form">
+                                <label for="email">Email</label>
+                                <input type="email" name="email" required />
+                                <label for="courseId">Department</label>
+                                <select name="courseId" required>
+                                    <% courses.forEach(course=> { %>
+
+                                        <option value="<%= course._id %>">
+                                            <%= course.courseName %>
+                                        </option>
+
+                                        <% }) %>
+                                </select>
+                                <button class="button" type="submit">Send Invitation</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    document.getElementById("invite-form").addEventListener('submit', async () => {
+        event.preventDefault();
+        const formData = new FormData(event.target)
+        const email = formData.get("email")
+        const courseId = formData.get("courseId")
+        console.log(courseId)
+        try {
+            const res = await fetch("/admin/teacher/invite", {
+                method: "POST",
+                headers: { "Content-type": "application/json" },
+                body: JSON.stringify({ email, courseId })
+            })
+            if (res.ok) {
+                const data = await res.json()
+                alert(data.message);
+            } else {
+                alert("error")
+            }
+        } catch (error) {
+            alert(error)
+        }
+    })
+</script>
+
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Portal</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar card">
+            <%-include('facultySidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <h2>Grading Portal</h2>
+                        <div class="admin-info">
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Total Exams</h2>
+                                    <h3>
+                                        <%=counts.total %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo1">
+                                    <img src="/assets/icon/students.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Upcoming Exams</h2>
+                                    <h3>
+                                        <%=counts.Upcoming %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo2">
+                                    <img src="/assets/icon/upcoming.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Results</h2>
+                                    <h3>
+                                        <%=counts.Completed %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo3">
+                                   <img src="/assets/icon/result.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Completed Exams</h2>
+                                    <h3>
+                                        <%=counts.Completed %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo4">
+                                    <img src="/assets/icon/classroom.svg" alt="student">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row-container">
+                        <div class="col-container-1">
+                            <div class="timetable-grid card" id="timetable-list">
+                                <% if (marks.length===0) { %>
+                                    <p>No completed exams found.</p>
+                                    <% } else { %>
+                                        <% marks.forEach(a=>{ %>
+                                            <% a.exams.forEach(exam=> { %>
+                                                <div class="timetable-card ">
+                                                    <div class="time-table-heading">
+                                                        <h3>
+                                                            <%= a.degreeType %>
+
+                                                                <% if (a.semester % 2===0) { %>
+                                                                    Even Semester
+                                                                    <% } else { %>
+                                                                        Odd Semester
+                                                                        <% } %>
+                                                        </h3>
+                                                        <span class="status">
+                                                            <%=a.status%>
+                                                        </span>
+                                                    </div>
+                                                    <div class="exam-info">
+                                                        <h5>Academic Year 2026-2027</h5>
+                                                        <h3>
+                                                            <%=exam.subject_id.subjectName %>
+                                                        </h3>
+                                                    </div>
+                                                    <div class="lecture-table-info">
+                                                        <div class="lecture-table-card table-card">
+                                                            <h2>Semester</h2>
+                                                            <h3>
+                                                                <%=a.semester %>
+                                                            </h3>
+                                                        </div>
+                                                        <div class="lecture-table-card table-card">
+                                                            <h2>Exam-Type</h2>
+                                                            <h3>
+                                                                <%=a.examType %>
+                                                            </h3>
+                                                        </div>
+                                                        <div class="lecture-table-card table-card">
+                                                            <h2>Exam Date</h2>
+                                                            <h3>
+                                                                <%= new Date(exam.examDate).toLocaleDateString() %>
+                                                            </h3>
+                                                        </div>
+                                                    </div>
+                                                    <div class="exam-actions">
+                                                        <button class="view-btn open-btn" id="open-btn"
+                                                            data-id="<%= a._id %>">View
+                                                            Grades</button>
+                                                        <button class="edit-btn" id="edit" data-id="<%= a._id %>">
+                                                            Edit
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <% }) %>
+                                                    <% }) %>
+                                                        <% } %>
+                            </div>
+                        </div>
+                        <%-include('activity.ejs') %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

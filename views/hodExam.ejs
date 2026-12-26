@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+    <script defer src="/js/hod/examFetch.js"></script>
+    <script defer src="/js/hod/examDashboardHod.js"></script>
+</head>
+
+<body>
+    <div class="admin-container">
+
+        <div class="sidebar ">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <div class="subject-info">
+                            <div class="subject-head overlay-container">
+                                <h2>Exam Management Center</h2>
+                                <h3>Overview of departmental Exam capacity and status</h3>
+                            </div>
+                            <button type="button" id="exam-button" class="button subject-button">Create
+                                Exam</button>
+                        </div>
+                        <div class="subject-overlay" id="exam-overlay">
+                            <div class="timeTable-container card overlay-container">
+                                <form id="fetch-exam">
+                                    <div class="select-filter">
+                                        <div class="filter">
+                                            <label for="exam-program">Program</label>
+                                            <select name="exam-program" id="exam-program">
+                                                <option value="">Select Program</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <label for="exam-degree">Degree</label>
+                                            <select name="exam-degree" id="exam-degree">
+                                                <option value="">Select Degree</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <label for="exam-year">Year</label>
+                                            <select name="exam-year" id="exam-year">
+                                                <option value="">Select Year</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <label for="exam-semester">Semester</label>
+                                            <select name="exam-semester" id="exam-semester">
+                                                <option value="">Select Semester</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <label for="exam-type">Exam Type</label>
+                                            <select id="exam-type" name="exam-type">
+                                                <option value="Internal">Internal</option>
+                                                <option value="Practical">Practical</option>
+                                                <option value="Mid Semester">Mid Semester</option>
+                                                <option value="End Semester">End Semester</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <button type="submit" class="button">Fetch Subjects And Faculties</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <div class="exam-detail">
+                                    <h4>Exam Details</h4>
+                                    <div class="admin-field">
+                                        <button id="add-exam" class="add-button" type="button">Add Exam</button>
+                                    </div>
+                                </div>
+                                <table class="time disabled-card" id="exam-table" border="1">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Hall</th>
+                                        <th>Subject</th>
+                                    </tr>
+                                </table>
+                                <div class="admin-field">
+                                    <button id="save-exam" class="panel-button" type="button">Save Exam</button>
+                                </div>
+                                <div class="modal-overlay" id="add-overlay">
+                                    <div class="small-modal card">
+                                        <form id="exam-cell-entry">
+                                            <div class="admin-field">
+                                                <label for="date">Date</label>
+                                                <input type="date" name="date" required>
+                                            </div>
+                                            <div class="input-groups">
+                                                <div class="admin-field">
+                                                    <label for="start-time">Start Time</label>
+                                                    <input type="time" name="start-time" required>
+                                                </div>
+                                                <div class="admin-field">
+                                                    <label for="end-time">End Time</label>
+                                                    <input type="time" name="end-time" required>
+                                                </div>
+                                            </div>
+                                            <div class="admin-field">
+                                                <label for="hall">Hall</label>
+                                                <select name="hall" id="hall" required>
+                                                    <option value="">Select Hall</option>
+                                                </select>
+                                            </div>
+                                            <div class="admin-field">
+                                                <label for="subject">Subject</label>
+                                                <select name="subject" id="subject" required>
+                                                    <option value="">Select Subject</option>
+                                                </select>
+                                            </div>
+                                            <div class="admin-field">
+                                                <button id="exam-submit-btn" class="buttons" type="submit">Add
+                                                    Exam</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="admin-info">
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Total Exams</h2>
+                                    <h3>
+                                        <%=totalExams %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo1">
+                                    <img src="/assets/icon/students.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Upcoming Exams</h2>
+                                    <h3>
+                                        <%=upcomingExams %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo2">
+                                    <img src="/assets/icon/upcoming.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Results</h2>
+                                    <h3>
+                                        <%=completedExams %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo3">
+                                    <img src="/assets/icon/result.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>OnGoing Exams</h2>
+                                    <h3>
+                                        <%=onGoingExams %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo4">
+                                    <img src="/assets/icon/classroom.svg" alt="student">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exam-row-container">
+                        <div class="col-container">
+                            <div class="exam-insight">
+                                <div class="exam-graph card">
+                                    <h4>Exam graph</h4>
+                                    <div id="examChart" data-chart='<%- JSON.stringify(chartData) %>'>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="timetable-list card ">
+                                <h4>Exams Inventory</h4>
+                                <div class="search card-search ">
+                                    <input type="search" id="examSearch" class="attendance-search"
+                                        placeholder="Search Exam">
+                                    <img src="/assets/magnifying-glass.png" alt="">
+                                </div>
+                                <div class="option-feature">
+                                    <div class="options">
+                                        <div class="toggle-option"></div>
+                                        <div class="option">All</div>
+                                        <div class="option">Draft</div>
+                                        <div class="option">Published</div>
+                                        <div class="option">OnGoing</div>
+                                        <div class="option">Completed</div>
+                                    </div>
+                                </div>
+                                <div class="timetable-grid">
+
+                                    <% exam.forEach(exams=> { %>
+                                        <div class="timetable-card" data-status="<%=exams.status.toLowerCase() %>"
+                                            data-semester="<%= exams.semester %>" data-year="<%= exams.year %>"
+                                            data-type="<%= exams.examType %>">
+                                            <div class="time-table-heading">
+                                                <h3>
+                                                    <%= exams.degreeType %>
+                                                        <%=courses.courseName %> /
+                                                            <% if (exams.semester % 2===0) { %>
+                                                                Even Semester
+                                                                <% } else { %>
+                                                                    Odd Semester
+                                                                    <% } %>
+                                                </h3>
+                                                <span class="status" data-status="<%= exams.status.toLowerCase() %>">
+                                                    <%= exams.status %>
+                                                </span>
+                                            </div>
+                                            <div class="exam-info">
+                                                <h5>
+                                                    Semester <%= exams.semester %> / Year <%= exams.year %>
+                                                </h5>
+                                                <h3>
+                                                    <%= exams.examType %> 2026-2027
+                                                </h3>
+                                            </div>
+                                            <div class="exam-actions">
+                                                <button class="view-btn" data-id="<%= exams._id %>">
+                                                    View
+                                                </button>
+                                                <div class="action-grid">
+                                                    <button class="update-btn" data-id="<%= exams._id %>">
+                                                        Update
+                                                    </button>
+                                                    <button class="publish-btn" data-id="<%= exams._id %>">
+                                                        Publish
+                                                    </button>
+                                                    <button class="pdf-btn" data-id="<%= exams._id %>">
+                                                        PDF
+                                                    </button>
+                                                    <button class="delete-grid" data-id="<%= exams._id %>">
+                                                        Delete
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <% }) %>
+                                </div>
+                                <div class="pagination">
+
+                                    <% if(currentPage> 1){ %>
+
+                                        <a href="/admin/exam?page=<%= currentPage - 1 %>">
+                                            Prev
+                                        </a>
+
+                                        <% } %>
+
+                                            <% for(let i=1; i <=totalPagesExam; i++){ %>
+
+                                                <a href="/admin/exam?page=<%= i %>"
+                                                    class="<%= currentPage === i ? 'active-page' : '' %>">
+                                                    <%= i %>
+                                                </a>
+
+                                                <% } %>
+
+                                                    <% if(currentPage < totalPagesExam){ %>
+
+                                                        <a href="/admin/exam?page=<%= currentPage + 1 %>">
+                                                            Next
+                                                        </a>
+
+                                                        <% } %>
+
+                                </div>
+                            </div>
+                        </div>
+                        <%-include('activity.ejs') %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="fetch-data" type="application/json">
+    <%- JSON.stringify(courses) %>
+</script>
+</body>
+<script>
+    document.getElementById("examSearch").addEventListener("input", () => {
+        const q = document.getElementById("examSearch").value.toLowerCase();
+        document.querySelectorAll(".timetable-card").forEach(card => {
+            console.log("sj")
+            const status = card.dataset.status;
+            const semester = card.dataset.semester;
+            const year = card.dataset.year
+            const examType = card.dataset.type
+            const match =
+                status.includes(q) ||
+                semester.includes(q) ||
+                year.includes(q) ||
+                examType.includes(q);
+            card.style.display = match ? "" : "none";
+        });
+    });
+    const options = document.querySelectorAll(".option");
+    const toggle = document.querySelector(".toggle-option");
+    const cards = document.querySelectorAll(".timetable-card");
+    options.forEach((option, index) => {
+        option.addEventListener("click", () => {
+            document.querySelector(".option.active")?.classList.remove("active");
+            option.classList.add("active");
+
+            toggle.style.transform = `translateX(${index * 150}px)`;
+
+            cards.forEach(card => {
+                const status = card.querySelector("[data-status]").dataset.status;
+
+                if (index === 1) {
+                    card.style.display = status === "draft" ? "" : "none";
+                } else if (index === 2) {
+                    card.style.display = status === "published" ? "" : "none";
+                } else if (index === 3) {
+                    card.style.display = status === "ongoing" ? "" : "none";
+                } else if (index === 4) {
+                    card.style.display = status === "completed" ? "" : "none";
+                } else {
+                    card.style.display = "";
+                }
+            });
+        })
+    })
+    cards.forEach(card => {
+        const statusElement = card.querySelector("[data-status]");
+        const status = statusElement.dataset.status;
+        if (status === "draft") {
+            statusElement.style.backgroundColor = "#737373"
+        }
+        else if (status === "published") {
+            statusElement.style.backgroundColor = "#49769F"
+        }
+        else if (status === "ongoing") {
+            statusElement.style.backgroundColor = "#ffd35B"
+        }
+        else if (status === "completed") {
+            statusElement.style.backgroundColor = "#73c088"
+        }
+    });
+    // -------------------------------------------------------------
+    const openBtn = document.getElementById("exam-button");
+    const overlay = document.getElementById("exam-overlay");
+    let isUpdateMode = false
+    openBtn.addEventListener("click", () => {
+        overlay.classList.add("show");
+    });
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) {
+            overlay.classList.remove("show");
+        }
+    });
+    const table = document.getElementById("exam-table");
+    const addBtn = document.getElementById("add-exam");
+    const modal = document.getElementById("add-overlay");
+    const subjectSelect = document.getElementById("subject");
+    const hallSelect = document.getElementById("hall");
+    const filter = document.querySelector(".select-filter")
+    let editingExamId = null;
+    let isFetched = false;
+    let selectedFilter = [];
+    let examsDetails = []
+    let editingIndex = -1;
+    addBtn.addEventListener("click", () => {
+        if (isUpdateMode === true) {
+            modal.classList.add("show");
+            return;
+        }
+        if (!isFetched) {
+            alert("Please fetch the data first.");
+            return;
+        }
+        modal.classList.add("show");
+    });
+    modal.addEventListener("click", e => {
+        if (e.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+    function buildLookupMaps(subjects, halls) {
+        subjectMap = Object.fromEntries(
+            subjects.map(subject => [String(subject._id), subject])
+        );
+        hallMap = Object.fromEntries(
+            halls.map(hall => [String(hall._id), hall])
+        );
+    }
+    function populateModal(subjects, halls) {
+        subjectSelect.innerHTML =
+            '<option value="">Select Subject</option>';
+        subjects.forEach(subject => {
+            subjectSelect.innerHTML += `
+            <option value="${subject._id}">
+                ${subject.subjectName}
+            </option>
+        `;
+        });
+        hallSelect.innerHTML =
+            '<option value="">Select Hall</option>';
+        halls.forEach(hall => {
+            hallSelect.innerHTML += `
+            <option value="${hall._id}">
+                ${hall.hallName} (${hall.type}) (${hall.capacity})
+            </option>
+        `;
+        });
+    }
+    function buildTable(examData, isUpdateMode) {
+        table.innerHTML = `
+                         <tr>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Hall</th>
+                            <th>Subject</th>
+                             ${isUpdateMode ? "<th>Action</th>" : ""}
+                        </tr>
+                        
+        `
+        examData.forEach((exam, index) => {
+            const subject = subjectMap[String(exam.subject_id)];
+
+            const hall = hallMap[String(exam.hall_id)];
+            const date = new Date(exam.examDate).toLocaleDateString("en-GB");
+            let row = `
+
+            <tr>
+
+                <td>${date}</td>
+
+                <td>
+
+                    ${exam.startTime}
+                    -
+                    ${exam.endTime}
+
+                </td>
+
+                <td>${hall?.hallName ?? "-"}</td>
+
+                <td>${subject?.subjectName ?? "-"}</td>
+
+        `;
+            if (isUpdateMode) {
+                row += `<td class="exam-actions">
+                <button
+                        class="edit-btn"
+                        data-index="${index}">
+
+                        Edit
+
+                    </button>
+                    <button
+                        class="delete-btn"
+                        data-index="${index}">
+
+                    Delete
+
+                    </button>
+                </td>`;
+            }
+            row += `</tr>`;
+            table.innerHTML += row;
+        })
+        if (examData.length) {
+            table.classList.remove("disabled-card");
+
+        }
+    }
+    document.getElementById("exam-cell-entry").addEventListener("submit", (event) => {
+        try {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const examDate = formData.get("date");
+            const startTime = formData.get("start-time");
+            const endTime = formData.get("end-time");
+            const hall_id = formData.get("hall");
+            const subject_id = formData.get("subject");
+            const exam = {
+                examDate,
+                startTime,
+                endTime,
+                hall_id,
+                subject_id
+            };
+            if (editingIndex === -1) {
+                // Add new exam
+                alert("Exam added successfully");
+                examData = examsDetails.push(exam);
+                modal.classList.remove("show");
+                document.getElementById("exam-submit-btn").textContent = "Add Exam";
+            } else {
+                // Update existing exam
+                examsDetails[editingIndex] = exam;
+                alert("Exam updated successfully")
+                editingIndex = -1;
+                document.getElementById("exam-submit-btn").textContent = "Add Exam";
+            }
+            buildTable(examsDetails, isUpdateMode)
+            modal.classList.remove("show");
+        } catch (error) {
+            alert("Server Error")
+        }
+    });
+    document.getElementById("save-exam").addEventListener("click", async (event) => {
+        try {
+            event.preventDefault();
+            if (!examsDetails.length) {
+                alert("Add at least one exam.");
+                return;
+            }
+            const res = await fetch("/hod/save-exam", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    examId: editingExamId,
+                    ...selectedFilter,
+                    exams: examsDetails
+                })
+            })
+            const data = await res.json();
+            if (res.ok) {
+                if (data.success == true) {
+                    alert(data.message);
+                    editingExamId = data.examId
+                    buildTable(examsDetails, isUpdateMode)
+                }
+            } else {
+                alert(data.message)
+            }
+        } catch (error) {
+            alert("Server Error")
+        }
+    })
+    document.getElementById("fetch-exam").addEventListener("submit", async e => {
+        try {
+            e.preventDefault();
+            isUpdateMode = false
+            const form = new FormData(e.target);
+            selectedFilter = {
+                programLevel: form.get("exam-program"),
+                degreeType: form.get("exam-degree"),
+                year: form.get("exam-year"),
+                semester: Number(form.get("exam-semester")),
+                examType: form.get("exam-type"),
+            };
+            const params = new URLSearchParams(selectedFilter);
+            const res = await fetch(`/hod/fetch-exam?${params}`);
+            const data = await res.json();
+            if (res.ok) {
+                alert("Fetch successful")
+                isFetched = true
+                halls = data.data.halls;
+                subjects = data.data.subjects;
+                examsDetails = data.data.examTable?.exams || [];
+                buildLookupMaps(subjects, halls)
+                populateModal(subjects, halls)
+                buildTable(examsDetails, isUpdateMode)
+            } else {
+                alert(data.message)
+            }
+        } catch (error) {
+            alert("Server Error")
+        }
+    });
+    document.querySelectorAll(".update-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+            try {
+                document.querySelector(".select-filter").classList.add("disabled-card")
+                isUpdateMode = true;
+                const id = button.dataset.id;
+                const res = await fetch(`/hod/update-exam/${id}`);
+                const data = await res.json();
+                if (!data.success) {
+                    alert(data.message);
+                    return;
+                }
+                const exam = data.data.exam;
+                // Save timetable id so Save button updates instead of creating
+                editingExamId = exam._id;
+                selectedFilter = {
+                    programLevel: exam.programLevel,
+                    degreeType: exam.degreeType,
+                    year: exam.year,
+                    semester: exam.semester,
+                    examType: exam.examType
+                };
+                // Fill dropdowns
+                document.getElementById("exam-program").value = exam.programLevel;
+                document.getElementById("exam-degree").value = exam.degreeType;
+                document.getElementById("exam-year").value = exam.year;
+                document.getElementById("exam-semester").value = exam.semester;
+
+                // Load master data
+                subjects = data.data.subjects;
+                halls = data.data.halls;
+
+                buildLookupMaps(subjects, halls);
+                populateModal(subjects, halls);
+
+                // Load lectures
+                examsDetails = [...data.data.exam.exams];
+                buildTable(examsDetails, isUpdateMode);
+                // Open overlay
+                overlay.classList.add("show");
+            } catch (error) {
+                alert("Server Error")
+            }
+        });
+
+    });
+    table.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("delete-btn")) return;
+
+        const index = Number(e.target.dataset.index);
+
+        examsDetails.splice(index, 1);
+
+        buildTable(examsDetails, isUpdateMode);
+    });
+    document.querySelectorAll(".publish-btn").forEach(button => {
+        button.addEventListener("click", async (e) => {
+            const id = e.target.dataset.id;
+            const status = "Published"
+            const res = await fetch("/hod/publish-exam", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    exam_id: id,
+                    status
+                })
+            })
+            if (res.ok) {
+                const data = await res.json();
+                if (!data.success) {
+                    alert(data.message);
+                    return;
+                }
+                alert(data.message);
+            }
+        });
+    });
+    document.querySelectorAll(".delete-grid").forEach(button => {
+        button.addEventListener("click", async (e) => {
+            const id = e.target.dataset.id;
+            const res = await fetch("/hod/delete-exam", {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    exam_id: id,
+                })
+            })
+            const data = await res.json();
+            if (res.ok) {
+                alert(data.message)
+            }else{
+                alert(data.message)
+            }
+        });
+    });
+    table.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("edit-btn")) return;
+
+        editingIndex = Number(e.target.dataset.index);
+
+        const exam = examsDetails[editingIndex];
+
+        document.querySelector("[name='date']").value =
+            exam.examDate.split("T")[0];
+
+        document.querySelector("[name='start-time']").value =
+            exam.startTime;
+
+        document.querySelector("[name='end-time']").value =
+            exam.endTime;
+
+        document.querySelector("[name='hall']").value =
+            exam.hall_id;
+
+        document.querySelector("[name='subject']").value =
+            exam.subject_id;
+        modal.classList.add("show");
+        document.getElementById("exam-submit-btn").textContent = "Update Exam";
+    });
+    document.querySelectorAll(".view-btn").forEach(button => {
+
+        button.addEventListener("click", async () => {
+            const id = button.dataset.id;
+
+            const res = await fetch(`/hod/view-exam/${id}`);
+
+            const data = await res.json();
+
+            if (!data.success) {
+                alert(data.message);
+                return;
+            }
+
+            overlay.classList.add("show");
+
+            addBtn.style.display = "none";
+            document.getElementById("save-exam").style.display = "none";
+
+            document.querySelector(".select-filter").classList.add("disabled-card");
+
+            const exam = data.data.exam;
+
+            editingExamId = exam._id;
+
+            subjects = data.data.subjects;
+            halls = data.data.halls;
+
+            buildLookupMaps(subjects, halls);
+
+            examsDetails = [...exam.exams];
+
+            buildTable(examsDetails, false);
+
+        });
+
+    });
+</script>
+
+</html>

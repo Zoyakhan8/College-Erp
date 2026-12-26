@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Inventory</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/subjectForm.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar">
+            <%-include('adminSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content ">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <div class="subject-info">
+                            <div class="subject-head overlay-container">
+                                <h2>Slot Management Center</h2>
+                                <h3>Overview of institutional hall capacity and status</h3>
+                            </div>
+                            <button type="button" id="subject-button" class="button subject-button">Create
+                                Slot</button>
+                        </div>
+                        <div class="subject-overlay" id="subject-overlay">
+                            <div class="subject-container card">
+                                <form id="create-slot">
+                                    <div class="admin-field">
+                                        <label for="slotName">Slot Name</label>
+                                        <input type="text" id="slotName" name="slotName" value="<%=slotName %>"
+                                            readonly>
+                                    </div>
+                                    <div class="input-groups">
+                                        <div class="admin-field">
+                                            <label for="startTime">Start Time</label>
+                                            <input type="time" name="startTime" id="startTime">
+                                        </div>
+                                        <div class="admin-field">
+                                            <label for="endTime">End Time</label>
+                                            <input type="time" name="endTime" id="endTime">
+                                        </div>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="status">Status</label>
+                                        <select name="status" id="status">
+                                            <option value="Active">Active</option>
+                                            <option value="InActive">InActive</option>
+                                        </select>
+                                    </div>
+                                    <div class="admin-field">
+                                        <button type="submit" class="panel-button">Create Slot</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subject-table  card">
+                        <h4>Hall Inventory</h4>
+                        <div class="option-feature">
+                            <div class="options">
+                                <div class="toggle-option"></div>
+                                <div class="option">Active</div>
+                                <div class="option">InActive</div>
+                            </div>
+                        </div>
+                        <div>
+                            <table id="subject-table">
+                                <tr>
+                                    <th>Slot Name</th>
+                                    <th>Start Time</th>
+                                    <th>End Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                                <%slots.forEach(slot=>{ %>
+                                    <tr data-status="<%= slot.status %>">
+                                        <td>
+                                            <%= slot.slotName %>
+                                        </td>
+                                        <td>
+                                            <%= slot.startTime %>
+                                        </td>
+                                        <td>
+                                            <%= slot.endTime %>
+                                        </td>
+                                        <td>
+                                            <%= slot.status %>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="buttons delete-btn" data-id="<%= slot._id %>"
+                                                data-slot-name="<%= slot.slotName %>"
+                                                data-start-time="<%= slot.type  %>" data-end-time="<%= slot.capacity %>"
+                                                data-status="<%= slot.status %>">
+                                                Delete
+                                            </button>
+
+                                            <button type="button" class="buttons edit-btn" data-id="<%= slot._id %>"
+                                                data-slot-name="<%= slot.slotName %>"
+                                                data-start-time="<%= slot.startTime  %>"
+                                                data-end-time="<%= slot.endTime %>" data-status="<%= slot.status %>">
+                                                Update
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+<script>
+    const options = document.querySelectorAll(".option");
+    const toggle = document.querySelector(".toggle-option");
+    const rows = document.querySelectorAll("#subject-table tr[data-status]");
+
+    options.forEach((option, index) => {
+        option.addEventListener("click", () => {
+            document.querySelector(".option.active")?.classList.remove("active");
+            option.classList.add("active");
+
+            toggle.style.transform = `translateX(${index * 150}px)`;
+
+            rows.forEach(row => {
+                const status = row.dataset.status;
+
+                if (index === 0) {
+                    row.style.display = status === "Active" ? "" : "none";
+                } else {
+                    row.style.display = status === "InActive" ? "" : "none";
+                }
+            });
+        });
+    });
+    const openBtn = document.getElementById("subject-button");
+    const overlay = document.getElementById("subject-overlay");
+
+    openBtn.addEventListener("click", () => {
+        overlay.classList.add("show");
+    });
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) {
+            overlay.classList.remove("show");
+        }
+    });
+    const form = document.getElementById("create-slot");
+
+    form.addEventListener("submit", async (event) => {
+        try {
+            event.preventDefault();
+
+            const formData = new FormData(form);
+
+            const slotName = formData.get("slotName");
+            const startTime = formData.get("startTime");
+            const endTime = formData.get("endTime");
+            const status = formData.get("status")
+            const slotId = form.dataset.id;
+
+            const url = slotId
+                ? "/admin/update-slot"
+                : "/admin/create-slot";
+
+            const method = slotId
+                ? "PUT"
+                : "POST";
+
+            const res = await fetch(url, {
+                method,
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    slotId, slotName, startTime, endTime, status
+                })
+            });
+            const data=await res.json()
+            if (res.ok) {
+                alert(slotId ? "Slot Updated" : "Slot Created");
+
+                form.reset();
+                form.removeAttribute("data-id");
+                overlay.classList.remove("show");
+
+                alert(data.message)
+                location.reload();
+            } else {
+                alert(data.message)
+                alert("Operation Failed");
+            }
+        } catch (error) {
+            alert("Something went wrong");
+        }
+    });
+    document.querySelectorAll(".edit-btn").forEach(button => {
+        button.addEventListener("click", () => {
+
+            overlay.classList.add("show");
+
+            form.dataset.id = button.dataset.id;
+            form.slotName.value = button.dataset.slotName;
+            form.startTime.value = button.dataset.startTime;
+            form.endTime.value = button.dataset.endTime;
+            form.status.value = button.dataset.status;
+            form.querySelector(".panel-button").textContent = "Update Slot";
+        });
+    });
+    document.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+
+            try {
+                if (!confirm("Delete this subject?")) return;
+
+                const res = await fetch("/admin/delete-slot", {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        slotId: button.dataset.id,
+                        slotName: button.dataset.slotName,
+                        startTime: button.dataset.startTime,
+                        endTime: button.dataset.endTime,
+                        status: button.dataset.status
+                    })
+                });
+                const data=await res.json()
+                if (res.ok) {
+                    button.closest("tr").remove();
+                    alert(data.message)
+                } else {
+                    alert("Failed");
+                    alert(data.message)
+                }
+            } catch (error) {
+                alert("Something went wrong")
+            }
+        });
+    });
+</script>
+
+</html>

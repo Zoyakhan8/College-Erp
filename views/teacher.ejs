@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="teacher-container">
+        <div class="teacher-form">
+            <div class="instruction">
+                <h1>Enter Student details</h1>
+                <p>Enter your details below to quickly access your report card. Make
+                    sure the information is correct to retrieve your marks without errors.</p>
+            </div>
+            <form class="student-form" id="stDetails" method="post" action="/addStudentDetails">
+                <label for="stname">Enter your name</label>
+                <input type="text" id="stname" name="stname" placeholder="Enter your Name" required>
+                <label for="strollno">Enter your Rollno</label>
+                <input type="text" id="strollno" name="strollno" placeholder="Enter your Rollno" required>
+                <button class="button" type="submit">Submit</button>
+            </form>
+        </div>
+        <div class="assign-marks">
+            <div class="instruction">
+                <h1>Enter Student's Marks</h1>
+            </div>
+            <div>
+                <form class="assign-form" method="post" action="/assignStudentMarks" id="assign">
+                    <label for="english">English Marks</label>
+                    <input type="number" id="english" name="english" placeholder="Enter marks " required>
+                    <label for="maths">Maths Marks</label>
+                    <input type="number" id="maths" name="maths" placeholder="Enter marks " required>
+                    <label for="science">Science Marks</label>
+                    <input type="number" id="science" name="science" placeholder="Enter marks " required>
+                    <button class="button" type="submit">Submit</button>
+                </form>
+            </div>
+        </div>
+</body>
+<script>
+    let studentId;
+    const form = document.querySelector(".teacher-form")
+    const marks = document.querySelector(".assign-marks")
+    document.getElementById("stDetails").addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const stname = formData.get("stname");
+        strollNo = formData.get("strollno")
+        try {
+            const token = localStorage.getItem("token");
+            const res = await fetch("/addStudentDetails", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" , "Authorization": `Bearer ${token}`},
+                body: JSON.stringify({ stname, strollNo })
+            })
+            const data = await res.json()
+            if (res.ok) {
+                studentId = data._id;
+                alert("Student's Details Submitted successfully")
+                form.style.transform = "translateX(-100%)";
+                form.style.zIndex = "2"
+                marks.style.transform = "translateX(-10%)";
+                marks.style.right = "0%"
+                marks.style.zIndex = "1"
+                event.target.reset();
+            } else {
+                const errorMessage = await res.text();
+                alert(errorMessage)
+            }
+        } catch (error) {
+           alert(error)
+        }
+    })
+    document.getElementById("assign").addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const english = formData.get("english");
+        const maths = formData.get("maths")
+        const science = formData.get("science")
+        try {
+            const token = localStorage.getItem("token");
+            const res = await fetch("/assignStudentMarks", {
+                method: "POST",
+                headers:
+                {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({ studentId, marks: { english, maths, science } })
+            })
+            if (res.ok) {
+                alert("Student's Marks Submitted successfully")
+                form.style.transform = "translateX(0%)";
+                form.style.zIndex = "1"
+                marks.style.transform = "translateX(100%)";
+                marks.style.right = "-70%"
+                marks.style.zIndex = "2"
+                event.target.reset()
+            } else {
+                const errorMessage = await res.text();
+                alert(errorMessage)
+            }
+        } catch (error) {
+           alert(error)
+        }
+    })
+</script>
+
+</html>

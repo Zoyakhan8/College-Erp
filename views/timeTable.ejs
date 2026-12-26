@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Inventory</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/hod/timeTableFilter.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content ">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <div class="subject-info">
+                            <div class="subject-head overlay-container">
+                                <h2>Time-Table Management Center</h2>
+                                <h3>Overview of departmental Time-Table capacity and status</h3>
+                            </div>
+                            <button type="button" id="subject-button" class="button subject-button">Create
+                                Time-Table</button>
+                        </div>
+                        <div class="subject-overlay" id="subject-overlay">
+                            <div class="timeTable-container card overlay-container">
+                                <form id="fetch-table">
+                                    <div class="select-filter">
+                                        <div class="filter">
+                                            <label for="tt-program">Program</label>
+                                            <select name="tt-program" id="tt-program">
+                                                <option value="">Select Program</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <label for="tt-degree">Degree</label>
+                                            <select name="tt-degree" id="tt-degree">
+                                                <option value="">Select Degree</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <label for="tt-year">Year</label>
+                                            <select name="tt-year" id="tt-year">
+                                                <option value="">Select Year</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <label for="tt-semester">Semester</label>
+                                            <select name="tt-semester" id="tt-semester">
+                                                <option value="">Select Semester</option>
+                                            </select>
+                                        </div>
+                                        <div class="filter">
+                                            <button type="submit" class="button">Fetch Subjects And Faculties</button>
+                                        </div>
+                                    </div>
+                                </form>
+                                <table class="time disabled-card" id="time-table" border="1">
+                                    <tr>
+                                        <th>Slot</th>
+                                        <th>Monday</th>
+                                        <th>Tuesday</th>
+                                        <th>Wednesday</th>
+                                        <th>Thursday</th>
+                                        <th>Friday</th>
+                                        <th>Saturday</th>
+                                    </tr>
+                                </table>
+                                <div class="admin-field">
+                                    <button id="save-timetable" class="panel-button" type="button">Save
+                                        Time-Table</button>
+                                </div>
+                                <div class="modal-overlay" id="modal-overlay">
+                                    <div class="small-modal card">
+                                        <form id="cell-entry">
+                                            <div class="admin-field">
+                                                <label for="subject">Subject</label>
+                                                <select name="subject" id="subject" required>
+                                                    <option value="">Select Subject</option>
+                                                </select>
+                                            </div>
+                                            <div class="input-groups">
+                                                <div class="admin-field">
+                                                    <label for="hall">Hall</label>
+                                                    <select name="hall" id="hall" required>
+                                                        <option value="">Select Hall</option>
+                                                    </select>
+                                                </div>
+                                                <div class="admin-field">
+                                                    <label for="lecture-type">Lecture Type</label>
+                                                    <select id="lecture-type" name="lecture-type" required>
+                                                        <option value="Lecture">Lecture</option>
+                                                        <option value="Practical">Practical</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="admin-field">
+                                                <button type="submit" class="panel-button">Save Data</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subject-table">
+                        <div class="card ">
+                            <h4>Time Inventory</h4>
+                            <div class="option-feature">
+                                <div class="options">
+                                    <div class="toggle-option"></div>
+                                    <div class="option">All</div>
+                                    <div class="option">Draft</div>
+                                    <div class="option">Published</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timetable-grid grids" id="timetable-list">
+
+                            <% timetables.forEach(tt=> { %>
+                                <% timetableStats.forEach(item=> { %>
+                                    <div class="timetable-card ">
+                                        <div class="time-table-heading">
+                                            <h3>
+                                                <%= tt.degreeType %>
+                                                    <%=course.courseName %> /
+                                                        <% if (tt.semester % 2===0) { %>
+                                                            Even Semester
+                                                            <% } else { %>
+                                                                Odd Semester
+                                                                <% } %>
+                                            </h3>
+                                            <span class="status" data-status="<%= tt.status.toLowerCase() %>">
+                                                <%= tt.status %>
+                                            </span>
+                                        </div>
+                                        <div class="exam-info">
+                                            <h5>
+                                                Semester <%= tt.semester %> - Year <%= tt.year %>
+                                            </h5>
+                                            <h3>Academic Year 2026-2027</h3>
+                                        </div>
+
+                                        <div class="time-table-info">
+                                            <div class="table-card">
+                                                <h2>Faculty</h2>
+                                                <h3>
+                                                    <%= item.facultyCount %>
+                                                </h3>
+                                            </div>
+                                            <div class="table-card">
+                                                <h2>Subject</h2>
+                                                <h3>
+                                                    <%= item.subjectCount %>
+                                                </h3>
+                                            </div>
+                                            <div class="table-card">
+                                                <h2>Lecture</h2>
+                                                <h3>
+                                                    <%= item.lectureCount %>
+                                                </h3>
+                                            </div>
+                                            <div class="table-card">
+                                                <h2>Practical</h2>
+                                                <h3>
+                                                    <%= item.practicalCount %>
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="exam-actions">
+                                            <button class="view-btn" data-id="<%= tt._id %>">
+                                                View
+                                            </button>
+                                            <div class="action-grid">
+                                                <button class="update-btn" data-id="<%= tt._id %>">
+                                                    Update
+                                                </button>
+                                                <button class="publish-btn" data-id="<%= tt._id %>">
+                                                    Publish
+                                                </button>
+                                                <button class="pdf-btn" data-id="<%= tt._id %>">
+                                                    PDF
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <% }) %>
+                                        <% }) %>
+                        </div>
+                        <div class="pagination">
+
+                            <% if(currentPage> 1){ %>
+
+                                <a href="/hod/time-table?page=<%= currentPage - 1 %>">
+                                    Prev
+                                </a>
+
+                                <% } %>
+
+                                    <% for(let i=1; i <=totalPages; i++){ %>
+
+                                        <a href="/hod/time-table?page=<%= i %>"
+                                            class="<%= currentPage === i ? 'active-page' : '' %>">
+                                            <%= i %>
+                                        </a>
+
+                                        <% } %>
+
+                                            <% if(currentPage < totalPages){ %>
+
+                                                <a href="/hod/time-table?page=<%= currentPage + 1 %>">
+                                                    Next
+                                                </a>
+
+                                                <% } %>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="course-data" type="application/json">
+    <%- JSON.stringify(course) %>
+    </script>
+</body>
+<script>
+    const options = document.querySelectorAll(".option");
+    const toggle = document.querySelector(".toggle-option");
+    const cards = document.querySelectorAll(".timetable-card");
+    options.forEach((option, index) => {
+        option.addEventListener("click", () => {
+            document.querySelector(".option.active")?.classList.remove("active");
+            option.classList.add("active");
+
+            toggle.style.transform = `translateX(${index * 150}px)`;
+
+            cards.forEach(card => {
+                const status = card.querySelector("[data-status]").dataset.status;
+
+                if (index === 1) {
+                    card.style.display = status === "draft" ? "" : "none";
+                } else if (index === 2) {
+                    card.style.display = status === "published" ? "" : "none";
+                } else {
+                    card.style.display = "";
+                }
+            });
+        })
+    })
+    cards.forEach(card => {
+        const statusElement = card.querySelector("[data-status]");
+        const status = statusElement.dataset.status;
+        if (status === "draft") {
+            statusElement.style.backgroundColor = "#737373"
+        }
+        else if (status === "published") {
+            statusElement.style.backgroundColor = "#49769F"
+        }
+        else if (status === "ongoing") {
+            statusElement.style.backgroundColor = "#ffd35B"
+        }
+        else if (status === "completed") {
+            statusElement.style.backgroundColor = "#73c088"
+        }
+    });
+    // ------------------ State ------------------
+    let selectedFilter = {};
+    let slots = [];
+    let subjects = [];
+    let halls = [];
+    let timetable = [];
+    let currentCell = {};
+    let subjectMap = {};
+    let hallMap = {};
+    let editingTimeTableId = null;
+    let readOnly = false;
+    // ------------Overlay---------------------
+    const openBtn = document.getElementById("subject-button");
+    const overlay = document.getElementById("subject-overlay");
+    openBtn.addEventListener("click", () => {
+        readOnly = false;
+        editingTimeTableId = null;
+        filter.classList.remove("disabled-card")
+        timetable = [];
+
+        table.innerHTML = `
+        <tr>
+            <th>Slot</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+        </tr>
+    `;
+
+        fetchForm.reset();
+
+        document.getElementById("save-timetable").style.display = "block";
+
+        overlay.classList.add("show");
+
+    });
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) {
+            overlay.classList.remove("show");
+        }
+    });
+    const days = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+    ];
+
+    // ------------------ DOM ------------------
+    const table = document.getElementById("time-table");
+    const modal = document.getElementById("modal-overlay");
+    const fetchForm = document.getElementById("fetch-table");
+    const cellForm = document.getElementById("cell-entry");
+    const subjectSelect = document.getElementById("subject");
+    const hallSelect = document.getElementById("hall");
+    const saveBtn = document.getElementById("save-timetable");
+    const filter = document.querySelector(".select-filter")
+    // ------------------ Modal ------------------
+    modal.addEventListener("click", e => {
+        if (e.target === modal) {
+            modal.classList.remove("show");
+        }
+    });
+    // ------------------ Helpers ------------------
+    function buildLookupMaps(subjects, halls) {
+        subjectMap = Object.fromEntries(
+            subjects.map(subject => [String(subject._id), subject])
+        );
+        hallMap = Object.fromEntries(
+            halls.map(hall => [String(hall._id), hall])
+        );
+    }
+    function populateModal(subjects, halls) {
+        table.classList.add("disabled-card");
+        subjectSelect.innerHTML =
+            '<option value="">Select Subject</option>';
+        subjects.forEach(subject => {
+            subjectSelect.innerHTML += `
+            <option value="${subject._id}">
+                ${subject.subjectName}
+            </option>
+        `;
+        });
+        hallSelect.innerHTML =
+            '<option value="">Select Hall</option>';
+        halls.forEach(hall => {
+            hallSelect.innerHTML += `
+            <option value="${hall._id}">
+                ${hall.hallName} (${hall.type})
+            </option>
+        `;
+        });
+    }
+    // ------------------ Table ------------------
+    function buildTable(slots) {
+        table.innerHTML = `
+        <tr>
+            <th>Slot</th>
+            ${days.map(day => `<th>${day}</th>`).join("")}
+        </tr>
+    `;
+        slots.forEach(slot => {
+            const row = document.createElement("tr");
+            let html = `<td>${slot.startTime} - ${slot.endTime}</td>`;
+            days.forEach(day => {
+                const lecture = timetable.find(item =>
+                    String(item.slot_id) === String(slot._id) &&
+                    item.day === day
+                );
+                if (lecture) {
+                    ["tt-program", "tt-degree", "tt-year", "tt-semester"].forEach(id => {
+                        document.getElementById(id).disabled = false;
+                    });
+                    subjectSelect.value = String(lecture.subject_id);
+                    hallSelect.value = String(lecture.hall_id)
+                    const subject = subjectMap[String(lecture.subject_id)];
+                    const hall = hallMap[String(lecture.hall_id)];
+                    html += `
+                    <td>
+                        <div class="lecture-cell" 
+                        data-slot="${slot._id}" 
+                        data-day="${day}">
+                            <strong>${subject.subjectName}</strong><br>
+                            <small>${lecture.lectureType}</small><br>
+                            <small>${hall.hallName}</small>
+                        </div>
+                    </td>
+                `;
+                }
+                else if (readOnly) {
+                    html += `<td></td>`;
+                }
+                else {
+                    html += `
+                    <td style="padding:0">
+                        <button
+                            class="add-lecture"
+                            data-slot-id="${slot._id}"
+                            data-day="${day}">
+                            +
+                        </button>
+                    </td>
+                `;
+                }
+            });
+            row.innerHTML = html;
+            table.appendChild(row);
+        });
+
+    }
+
+    // ------------------ Add Lecture ------------------
+    table.addEventListener("click", e => {
+        if (readOnly) return;
+
+        if (!e.target.classList.contains("add-lecture")) return;
+
+        currentCell = {
+            slotId: e.target.dataset.slotId,
+            day: e.target.dataset.day
+        };
+
+        modal.classList.add("show");
+    });
+    cellForm.addEventListener("submit", e => {
+        try {
+            e.preventDefault();
+            const form = new FormData(cellForm);
+            if (currentCell.editing) {
+                // Update existing lecture
+                currentCell.editing.subject_id = form.get("subject");
+                currentCell.editing.hall_id = form.get("hall");
+                currentCell.editing.lectureType = form.get("lecture-type")
+
+            } else {
+
+                // Creating a new lecture
+                const exists = timetable.some(item =>
+                    String(item.slot_id) === String(currentCell.slotId) &&
+                    item.day === currentCell.day
+                );
+
+                if (exists) {
+                    alert("Lecture already exists.");
+                    return;
+                }
+                timetable.push({
+                    slot_id: currentCell.slotId,
+                    day: currentCell.day,
+                    subject_id: form.get("subject"),
+                    hall_id: form.get("hall"),
+                    lectureType: form.get("lecture-type")
+                });
+
+            }
+            modal.classList.remove("show");
+            cellForm.reset();
+
+            buildTable(slots);
+        } catch (error) {
+            alert("Something went wrong")
+        }
+    });
+    // ------------------ Fetch ------------------
+    fetchForm.addEventListener("submit", async e => {
+        try {
+            e.preventDefault();
+            const form = new FormData(fetchForm);
+            selectedFilter = {
+                programLevel: form.get("tt-program"),
+                degreeType: form.get("tt-degree"),
+                year: form.get("tt-year"),
+                semester: Number(form.get("tt-semester"))
+            };
+            const params = new URLSearchParams(selectedFilter);
+            const res = await fetch(`/hod/fetch-subject?${params}`);
+            const data = await res.json();
+            if (res.ok) {
+                alert(data.message)
+                slots = data.data.slots;
+                subjects = data.data.subjects;
+                halls = data.data.halls;
+                timetable = data.data.timetable?.lectures || [];
+                buildLookupMaps(subjects, halls);
+                populateModal(subjects, halls);
+                buildTable(slots);
+                table.classList.remove("disabled-card");
+            } else {
+                return alert(data.message)
+            }
+        } catch (error) {
+            alert("Something went wrong")
+        }
+
+    });
+
+    // ------------------ Save ------------------
+    saveBtn.addEventListener("click", async () => {
+        try {
+            if (!timetable.length) {
+                alert("Add at least one lecture.");
+                return;
+            }
+            console.log(editingTimeTableId, "edID")
+            const res = await fetch("/hod/save-timetable", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    timetableId: editingTimeTableId,
+                    ...selectedFilter,
+                    lectures: timetable
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                if (data.success == true) {
+                    alert(data.message);
+                    editingTimeTableId = data.timetableId;
+                }
+            } if (data.success == false) {
+                alert(data.message)
+            }
+        } catch (error) {
+            alert("Something went wrong")
+        }
+    });
+    table.addEventListener("dblclick", e => {
+        if (readOnly) return;
+
+        const cell = e.target.closest(".lecture-cell");
+        if (cell) {
+            console.log("cell", cell)
+        }
+        if (!cell) return;
+        const slotId = cell.dataset.slot;
+        const day = cell.dataset.day;
+        const lecture = timetable.find(item =>
+            String(item.slot_id) === String(slotId) &&
+            item.day === day
+        );
+
+        if (!lecture) return;
+
+        currentCell = {
+            slotId,
+            day,
+            editing: lecture
+        };
+
+        subjectSelect.value = lecture.subject_id;
+        hallSelect.value = lecture.hall_id;
+        document.getElementById("lecture-type").value = lecture.lectureType;
+
+        modal.classList.add("show");
+
+        cellForm.onsubmit = function (e) {
+            e.preventDefault();
+            const form = new FormData(cellForm);
+            lecture.subject_id = form.get("subject");
+            lecture.hall_id = form.get("hall");
+            lecture.lectureType = form.get("lecture-type");
+            modal.classList.remove("show");
+            cellForm.reset();
+            buildTable(slots);
+        };
+
+    });
+    // Update Timetable
+    document.querySelectorAll(".update-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+            try {
+                filter.classList.add("disabled-card")
+                const id = button.dataset.id;
+                const res = await fetch(`/hod/timetable/${id}`);
+                const data = await res.json();
+                if (!data.success) {
+                    alert(data.message);
+                    return;
+                }
+                const tt = data.data.timetable;
+                // Save timetable id so Save button updates instead of creating
+                editingTimeTableId = tt._id;
+                // Selected filters
+                selectedFilter = {
+                    programLevel: tt.programLevel,
+                    degreeType: tt.degreeType,
+                    year: tt.year,
+                    semester: tt.semester
+                };
+                // Fill dropdowns
+                document.getElementById("tt-program").value = tt.programLevel;
+                document.getElementById("tt-degree").value = tt.degreeType;
+                document.getElementById("tt-year").value = tt.year;
+                document.getElementById("tt-semester").value = tt.semester;
+
+                // Load master data
+                slots = data.data.slots;
+                subjects = data.data.subjects;
+                halls = data.data.halls;
+
+                buildLookupMaps(subjects, halls);
+                populateModal(subjects, halls);
+
+                // Load lectures
+                timetable = tt.lectures;
+                readOnly = false;
+                buildTable(slots);
+
+                table.classList.remove("disabled-card");
+
+                // Open overlay
+                document.getElementById("subject-overlay").classList.add("show");
+                document.getElementById("save-timetable").style.display = "block";
+            } catch (error) {
+                alert("Something went wrong")
+            }
+
+        });
+
+    });
+    document.querySelectorAll(".view-btn").forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+            try {
+                const id = button.dataset.id;
+
+                const res = await fetch(`/hod/timetable/${id}`);
+
+                const data = await res.json();
+
+                const tt = data.data.timetable;
+
+                slots = data.data.slots;
+                subjects = data.data.subjects;
+                halls = data.data.halls;
+                timetable = tt.lectures;
+                readOnly = true;
+
+                buildLookupMaps(subjects, halls);
+                populateModal(subjects, halls);
+                buildTable(slots);
+                ["tt-program", "tt-degree", "tt-year", "tt-semester"].forEach(id => {
+                    document.getElementById(id).disabled = true;
+                });
+                document.getElementById("save-timetable").style.display = "none";
+
+                document.getElementById("subject-overlay").classList.add("show");
+            } catch (error) {
+                alert("Something went wrong")
+            }
+
+        });
+
+    });
+    document.querySelectorAll(".publish-btn").forEach(button => {
+        button.addEventListener("click", async (e) => {
+            try {
+                const id = e.target.dataset.id;
+            const status = "Published"
+            const res = await fetch("/hod/publish-table", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    tt_id: id,
+                    status
+                })
+            })
+            if (res.ok) {
+                const data = await res.json();
+                if (!data.success) {
+                    alert(data.message);
+                    return;
+                }
+                alert(data.message);
+            }
+            } catch (error) {
+                alert("Something went wrong")
+            }
+        });
+    });
+
+</script>
+
+</html>

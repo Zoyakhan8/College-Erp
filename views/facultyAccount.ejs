@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+    <script defer src="/js/profile.js"></script>
+</head>
+<body>
+    <div class="hod-container">
+        <div class="sidebar ">
+            <%-include('facultySidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <%-include('profile.ejs') %>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="profile-role" type="application/json" data-role="<%= role %>">
+</script>
+</body>
+</html>

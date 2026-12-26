@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/adminDashboard.js"></script>
+    <script defer src="/js/examGraph.js"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="admin-container">
+
+        <div class="sidebar ">
+            <%-include('adminSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <h2>Exam Management</h2>
+                        <h3>Overview of Exam Hall Management in Academy</h3>
+                    </div>
+                    <div class="col-container-1">
+                        <div class="card">
+                            <h4>Exam Hall Management</h4>
+                            <div class="hall-grid">
+
+                                <% halls.forEach(hall=> { %>
+
+                                    <div class="exam-hall-card card">
+
+                                        <div class="hall-header">
+                                            <h4>
+                                                <%= hall.hallName %>
+                                            </h4>
+                                        </div>
+
+                                        <% if (hall.occupied) { %>
+
+                                            <div class="status occupied">
+                                                🔴 Occupied
+                                            </div>
+
+                                            <p class="hall-details">
+                                                <strong>
+                                                    <%= hall.examName %>
+                                                </strong>
+                                            </p>
+
+                                            <p class="hall-details">
+                                                <%= hall.courseName %>
+                                            </p>
+
+                                            <small>
+                                                Free at <%= hall.freeAt %>
+                                            </small>
+
+                                            <% } else { %>
+
+                                                <div class="status available">
+                                                    🟢 Available
+                                                </div>
+
+                                                <small>
+                                                    Ready for Exam
+                                                </small>
+
+                                                <% } %>
+
+                                    </div>
+
+                                    <% }) %>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>

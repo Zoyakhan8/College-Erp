@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/applicant.js"></script>
+</head>
+
+<body>
+    <div class="studentDashboard-container">
+        <div class="sidebar">
+            <%-include('studentSidebar') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="account-row-container">
+                        <div class="student-card card details-card" id="details-card">
+                            <div class="form-head">
+                                <img src="/assets/user.png" alt="">
+                                <h2> 1. Register your details</h2>
+                            </div>
+                            <form id="student-details">
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="firstname">Enter Your First name</label>
+                                        <input type="text" id="firstname" name="firstname"
+                                            placeholder="Enter your first name" required>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="middlename">Enter Your Middle name</label>
+                                        <input type="text" id="middlename" name="middlename"
+                                            placeholder="Enter your middle name" required>
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="lastname">Enter Your Last name</label>
+                                    <input type="text" id="lastname" name="lastname" placeholder="Enter your last name"
+                                        required>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="stGender">Select your gender</label>
+                                    <label>
+                                        <input type="radio" name="stGender" value="Male" required>
+                                        Male
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="stGender" value="Female">
+                                        Female
+                                    </label>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="dob">Enter Your Dob</label>
+                                        <input type="date" id="dob" name="dob" placeholder="Enter your Dob" required>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="phoneNumber">Phone Number</label>
+                                        <input type="tel" name="phoneNumber" min="0">
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <button class="button" id="submit-button" type="submit">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="student-card card disabled-card"id="second-card">
+                            <div class="form-head">
+                                <img src="/assets/graduation.png" alt="">
+                                <h2> 2.Correspondance details</h2>
+                            </div>
+                            <form id="correspondence-form">
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="address1">Address Line 1 <span>*</span></label>
+                                        <input type="text" id="address1" name="address1" required>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="area">Area / Locality <span>*</span></label>
+                                        <input type="text" id="area" name="area" required>
+                                    </div>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="landmark">Landmark</label>
+                                        <input type="text" id="landmark" name="landmark">
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="city">City <span>*</span></label>
+                                        <input type="text" id="city" name="city" required>
+                                    </div>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="district">District <span>*</span></label>
+                                        <input type="text" id="district" name="district" required>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="state">State <span>*</span></label>
+                                        <input type="text" id="state" name="state" required>
+                                    </div>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="country">Country <span>*</span></label>
+                                        <input type="text" id="country" name="country" value="India" required>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="pincode">PIN Code <span>*</span></label>
+                                        <input type="text" id="pincode" name="pincode" maxlength="6"
+                                            pattern="[1-9][0-9]{5}" required>
+                                    </div>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="mobile"> Alternate Mobile Number </label>
+                                        <input type="tel" id="mobile" name="mobile" maxlength="10"
+                                            pattern="[6-9][0-9]{9}">
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" name="email">
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <button class="button" id="submit-button" type="submit">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    const params = new URLSearchParams(window.location.search)
+    const message = params.get("message")
+    if (message) {
+        alert(message)
+    }
+</script>
+</html>

@@ -1,0 +1,24 @@
+<body>
+    <ul class="navbar">
+        <div class="search">
+            <input id="globalSearch" type="search" placeholder="Global Search"><img src="/assets/magnifying-glass.png"
+                alt="">
+            <div id="searchDropdown" class="search-dropdown"></div>
+        </div>
+        <div class="navbar-content">
+            <div class="introduction">
+                <h2>Welcome back <%= user.name %>!</h2>
+
+                <% if (user.role==="hod" ) { %>
+                    <h4>HOD • Department Of <%= user.department %>
+                    </h4>
+                    <% } else { %>
+                        <h4>
+                            <%= user.role.toUpperCase() %>
+                        </h4>
+                        <% } %>
+            </div>
+            <button id="logout-btn" class="buttons"><img src="/assets/logout.png" alt="logout" width="30"></button>
+        </div>
+    </ul>
+</body>

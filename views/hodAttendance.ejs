@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendace</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/hod/hodAttendance.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content ">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <div class="subject-info">
+                            <div class="subject-head overlay-container">
+                                <h2>Daily Schedule Management Center</h2>
+                                <h3>Overview of daily schedule status</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subject-table card">
+                        <div class="option-feature">
+                            <div class="options">
+                                <div class="toggle-option"></div>
+                                <div class="option">Faculty</div>
+                                <div class="option">Student</div>
+                            </div>
+                        </div>
+                        <select id="studentFilter" style="display:none;">
+                            <option value="defaulters">Defaulters (&lt;75%)</option>
+                            <option value="high">High Attendance (&ge;90%)</option>
+                        </select>
+                        <div id="attendance-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+</body>
+</html>

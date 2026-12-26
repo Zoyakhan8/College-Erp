@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/courses.js"></script>
+    <script defer src="/js/examForm.js"></script>
+</head>
+
+<body>
+    <div class="studentDashboard-container">
+        <div class="sidebar">
+            <%-include('studentSidebar') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar') %>
+            </div>
+            <div class="student-content">
+                <div class="info-bar ">
+                    <div class="account-row-container">
+                        <div class="student-card card details-card" id="details-card">
+                            <div class="form-head">
+                                <img src="/assets/graduation.png" alt="">
+                                <h2> 3. Qualification details</h2>
+                            </div>
+                            <form id="qualification">
+                                <div class="admin-field">
+                                    <label for="qualify">Qualifying Examination *</label>
+                                    <select required id="qualify" name="qualify">
+                                        <option value="">Select</option>
+                                        <option>10th (SSC)</option>
+                                        <option>12th (HSC)</option>
+                                        <option>Diploma</option>
+                                        <option>Graduation</option>
+                                    </select>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field" >
+                                        <label for="examAuthority">Board / University *</label>
+                                        <input type="text" id="examAuthority" name="examAuthority" required>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="authorityName">School / College Name *</label>
+                                        <input type="text" id="authorityName" name="authorityName" required>
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="passYear">Passing Year *</label>
+                                    <input id="passYear" name="passYear" type="number" required>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="marksObtain">Marks Obtained *</label>
+                                        <input id="marksObtain" name="marksObtain" type="number" required>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="totalMarks">Total Marks *</label>
+                                        <input id="totalMarks" name="totalMarks" type="number" required>
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <button class="button" id="submit-button" type="save">Save</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="student-card card disabled-card " id="second-card">
+                            <div class="form-head">
+                                <img src="/assets/graduation.png" alt="">
+                                <h2> 4. Course Enrollement</h2>
+                            </div>
+                            <form id="course-enroll">
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="course">Course</label>
+                                        <select name="course" id="course">
+                                            <% courses.forEach(course=> { %>
+                                                <option value="<%= course._id %>">
+                                                    <%= course.courseName %>
+                                                </option>
+                                                <% }) %>
+                                        </select>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="program">Program</label>
+                                        <select name="program" id="program">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="degree">Degree</label>
+                                        <select name="degree" id="degree">
+                                        </select>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="year"> Year</label>
+                                        <select id="year" name="year">
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="document">Upload Document</label>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="review">Review Form</label>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="declaration">
+                                        <input id="declaration" value="true" name="declaration" type="checkbox"
+                                            required>
+                                        I confirm that all information provided is correct.
+                                    </label>
+                                </div>
+                                <div class="admin-field">
+                                    <button class="button" id="submit-button" type="submit">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="course-data" type="application/json">
+    <%- JSON.stringify(courses) %>
+</script>
+</body>
+<script>
+    const params = new URLSearchParams(window.location.search)
+    const message = params.get("message")
+    if (message) {
+        alert(message)
+    }
+</script>
+
+</html>

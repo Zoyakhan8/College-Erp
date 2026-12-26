@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="hod-container ">
+        <div class="sidebar">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class=" enrollment-container card">
+                        <h4>
+                            <%= year==="1" ? "First Year Students" : year==="2" ? "Second Year Students" : year==="3"
+                                ? "Third Year Students" : `${year} Year Students` %>
+                        </h4>
+                        <table id="topper-table" content="1">
+                            <tr>
+                                <th>Sr.no</th>
+                                <th>Student Name</th>
+                                <th>Student Gender</th>
+                                <th>Student DOB</th>
+                                <th>Roll No</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                            </tr>
+                            <% students.forEach((student,index)=>{ %>
+                                <tr>
+                                    <td>
+                                        <%= index + 1 %>
+                                    </td>
+                                    <td>
+                                        <%= student.stname %>
+                                    </td>
+                                    <td>
+                                        <%= student.stGender %>
+                                    </td>
+                                    <td>
+                                        <%= student.stDob %>
+                                    </td>
+                                    <td>
+                                        <%= student.strollNo %>
+                                    </td>
+                                    <td>
+                                        <%= student.course%>
+                                    </td>
+                                    <td>
+                                        <%= student.year%>
+                                    </td>
+                                </tr>
+                                <% }) %>
+
+                        </table>
+                        <div class="pagination">
+
+                            <% if(currentPage> 1){ %>
+
+                                <a href="/hod/student/:year?page=<%= currentPage - 1 %>">
+                                    Prev
+                                </a>
+
+                                <% } %>
+
+                                    <% for(let i=1; i <=totalPages; i++){ %>
+
+                                        <a href="/hod/student/:year?page=<%= i %>"
+                                            class="<%= currentPage === i ? 'active-page' : '' %>">
+                                            <%= i %>
+                                        </a>
+
+                                        <% } %>
+
+                                            <% if(currentPage < totalPages){ %>
+
+                                                <a href="/hod/student/:year?page=<%= currentPage + 1 %>">
+                                                    Next
+                                                </a>
+
+                                                <% } %>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

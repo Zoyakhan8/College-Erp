@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers in Faculty</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/hod/facultyInsight.js"></script>
+     <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="row-container">
+                        <div class="faculty-insight card">
+                            <h4>Faculty Insight</h4>
+                            <div id="designationChart"></div>
+                        </div>
+                        <div class="attendance-graph card">
+                            <h3>Add New Faculty</h3>
+                            <form id="addfaculty">
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="name">Name</label>
+                                        <input type="text" name="name" id="name">
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="gender">Gender</label>
+                                        <select name="gender" id="gender">
+                                            <option value="Male">Male</option>
+                                            <option value="Female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="input-groups">
+                                    <div class="admin-field">
+                                        <label for="qualification">Qualifications</label>
+                                        <input type="text" name="qualifications" id="qualifications">
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="role-assign">Faculty Role</label>
+                                        <select name="role-assign" id="role-assign">
+                                            <option value="Professor">Professor </option>
+                                            <option value="Associate Professor">Associate Professor</option>
+                                            <option value="Assistant Professor">Assistant Professor</option>
+                                            <option value="Lecturer">Lecturer</option>
+                                            <option value=" Lab Assistant"> Lab Assistant</option>
+                                            <option value="Non Teaching Staff">Non Teaching Staff</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="email">Email</label>
+                                    <input type="email" name="email" id="email">
+                                </div>
+                                <div class="admin-field">
+                                    <button type="submit" class="panel-button">Add and Invite Faculty</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="row-container">
+                        <div class="student-performace card">
+                            <h4>Teachers in Faculty</h4>
+                            <table id="topper-table">
+                                <tr class="table-head">
+                                    <th>Sr.No</th>
+                                    <th>Faculty ID</th>
+                                    <th>Faculty Name</th>
+                                    <th>Faculty Gender</th>
+                                    <th>Status</th>
+                                    <th>Faculty Role</th>
+                                    <th>Qualifications</th>
+                                </tr>
+                                <% Faculty.forEach((faculty,index)=>{ %>
+                                    <tr>
+                                        <td>
+                                            <%= (currentPage - 1) * limit + index + 1 %>
+                                        </td>
+                                        <td>
+                                            <%= faculty.teacherId %>
+                                        </td>
+                                        <td>
+                                            <%= faculty.name %>
+                                        </td>
+                                        <td>
+                                            <%= faculty.gender %>
+                                        </td>
+                                        <td>
+                                            <%= faculty.status %>
+                                        </td>
+                                        <td>
+                                            <%= faculty.roleAssign %>
+                                        </td>
+                                        <td>
+                                            <%= faculty.qualification %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                            </table>
+                            <div class="pagination">
+
+                                <% if(currentPage> 1){ %>
+
+                                    <a href="/hod/teachers?page=<%= currentPage - 1 %>">
+                                        Prev
+                                    </a>
+
+                                    <% } %>
+
+                                        <% for(let i=1; i <=totalPages; i++){ %>
+
+                                            <a href="/hod/teachers?page=<%= i %>"
+                                                class="<%= currentPage === i ? 'active-page' : '' %>">
+                                                <%= i %>
+                                            </a>
+
+                                            <% } %>
+
+                                                <% if(currentPage < totalPages){ %>
+
+                                                    <a href="/hod/teachers?page=<%= currentPage + 1 %>">
+                                                        Next
+                                                    </a>
+
+                                                    <% } %>
+
+                            </div>
+                        </div>
+                        <%-include('activity.ejs') %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="designationData" type="application/json">
+        <%-JSON.stringify(designationData) %>
+    </script>
+</body>
+
+</html>
+<script>
+    document.getElementById('addfaculty').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const name = formData.get('name');
+        const gender = formData.get('gender');
+        const email = formData.get('email');
+        const roleAssign = formData.get('role-assign');
+        const qualification = formData.get('qualifications');
+        try {
+            const res = await fetch('/addfaculty', {
+                method: "POST",
+                headers: { "Content-type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ name, gender, email, qualification, roleAssign })
+            })
+            if (res.ok) {
+                const message = await res.text();
+                alert(message)
+                window.location.reload()
+            } else {
+                alert("something went wrong")
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    })
+</script>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Inventory</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/hod/subjectForm.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content ">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <div class="subject-info">
+                            <div class="subject-head overlay-container">
+                                <h2>HoD Command Center</h2>
+                                <h3>Overview of institutional growth and daily operations</h3>
+                            </div>
+                            <button type="button" id="subject-button" class="button subject-button">Create
+                                Subject</button>
+                        </div>
+                        <div class="subject-overlay" id="subject-overlay">
+                            <div class="subject-container card">
+                                <form id="create-subject">
+                                    <div class="input-groups">
+                                        <div class="admin-field">
+                                            <label for="programLevel">Program</label>
+                                            <select name="programLevel" id="programLevel">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="admin-field">
+                                            <label for="degreeType">Degree</label>
+                                            <select name="degreeType" id="degreeType">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="input-groups">
+                                        <div class="admin-field">
+                                            <label for="year">Year</label>
+                                            <select name="year" id="year">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="admin-field">
+                                            <label for="semester">Semester</label>
+                                            <select name="semester" id="semester">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="subject">Subject Name</label>
+                                        <input type="text" id="subject" name="subject">
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="credit">Credits</label>
+                                        <input type="text" id="credit" name="credit">
+                                    </div>
+                                    <div class="admin-field">
+                                        <button type="submit" class="panel-button">Create Subject</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="admin-info">
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Subjects</h2>
+                                    <h3>
+                                        <%=totalSubjects%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo1">
+                                    <img src="/assets/icon/students.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Teacher</h2>
+                                    <h3>
+                                        <%=totalFaculty%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo2">
+                                    <img src="/assets/icon/teachers.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Assigned</h2>
+                                    <h3>
+                                        <%=assigned%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo3">
+                                    <img src="/assets/icon/assign.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Unassigned</h2>
+                                    <h3>
+                                        <%=unassigned%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo4">
+                                    <img src="/assets/icon/cancel.svg" alt="student">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subject-table  card">
+                        <h4>Subject Inventory</h4>
+                        <div class="option-feature">
+                            <div class="options">
+                                <div class="toggle-option"></div>
+                                <div class="option">All Semesters</div>
+                                <div class="option">Odd Semester</div>
+                                <div class="option">Even Semester</div>
+                            </div>
+                        </div>
+                        <div>
+                            <table id="subject-table">
+                                <tr>
+                                    <th>Degree</th>
+                                    <th>Year</th>
+                                    <th>Semester</th>
+                                    <th>Subject Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Credits</th>
+                                    <th>Action</th>
+                                </tr>
+                                <%subjects.forEach(subject=>{ %>
+                                    <tr data-semester="<%= subject.semester %>">
+                                        <td>
+                                            <%=subject.degreeType %>
+                                        </td>
+                                        <td>
+                                            <%=subject.year %>
+                                        </td>
+                                        <td>
+                                            <%=subject.semester %>
+                                        </td>
+                                        <td>
+                                            <%=subject.subjectCode%>
+                                        </td>
+                                        <td>
+                                            <%=subject.subjectName%>
+                                        </td>
+                                        <td>
+                                            <%=subject.credits %>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="buttons delete-btn"
+                                                data-id="<%= subject._id %>" data-program="<%= subject.programLevel %>"
+                                                data-degree="<%= subject.degreeType  %>" data-year="<%= subject.year %>"
+                                                data-semester="<%= subject.semester %>">
+                                                Delete
+                                            </button>
+
+                                            <button type="button" class="buttons edit-btn" data-id="<%= subject._id %>"
+                                                data-program="<%= subject.programLevel %>"
+                                                data-degree="<%= subject.degreeType %>" data-year="<%= subject.year %>"
+                                                data-semester="<%= subject.semester %>"
+                                                data-subject="<%= subject.subjectName %>"
+                                                data-credit="<%= subject.credits %>">
+                                                Update
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+
+                            </table>
+                        </div>
+                        <div class="pagination">
+    
+                            <% if(currentPage> 1){ %>
+    
+                                <a href="/hod/subject?page=<%= currentPage - 1 %>">
+                                    Prev
+                                </a>
+    
+                                <% } %>
+    
+                                    <% for(let i=1; i <=totalPages; i++){ %>
+    
+                                        <a href="/hod/subject?page=<%= i %>"
+                                            class="<%= currentPage === i ? 'active-page' : '' %>">
+                                            <%= i %>
+                                        </a>
+    
+                                        <% } %>
+    
+                                            <% if(currentPage < totalPages){ %>
+    
+                                                <a href="/hod/subject?page=<%= currentPage + 1 %>">
+                                                    Next
+                                                </a>
+    
+                                                <% } %>
+    
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script id="course-data" type="application/json">
+    <%- JSON.stringify(course) %>
+</script>
+</body>
+<script>
+    const options = document.querySelectorAll(".option");
+    const toggle = document.querySelector(".toggle-option");
+    const rows = document.querySelectorAll("#subject-table tr[data-semester]");
+
+    options.forEach((option, index) => {
+        option.addEventListener("click", () => {
+            document.querySelector(".option.active")?.classList.remove("active");
+            option.classList.add("active");
+
+            toggle.style.transform = `translateX(${index * 150}px)`;
+
+            rows.forEach(row => {
+                const sem = Number(row.dataset.semester);
+
+                if (index === 0) {
+                    row.style.display = "";
+                } else if (index === 1) {
+                    row.style.display = sem % 2 !== 0 ? "" : "none";
+                } else {
+                    row.style.display = sem % 2 === 0 ? "" : "none";
+                }
+            });
+        });
+    });
+    const openBtn = document.getElementById("subject-button");
+    const overlay = document.getElementById("subject-overlay");
+
+    openBtn.addEventListener("click", () => {
+        overlay.classList.add("show");
+    });
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) {
+            overlay.classList.remove("show");
+        }
+    });
+    const form = document.getElementById("create-subject");
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(form);
+
+        const programLevel = formData.get("programLevel");
+        const degreeType = formData.get("degreeType");
+        const year = formData.get("year");
+        const semester = formData.get("semester");
+        const subject = formData.get("subject");
+        const credit = formData.get("credit");
+
+        const subjectId = form.dataset.id;
+
+        const url = subjectId
+            ? "/hod/update-subject"
+            : "/hod/create-subject";
+
+        const method = subjectId
+            ? "PUT"
+            : "POST";
+
+        const res = await fetch(url, {
+            method,
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                subjectId,
+                programLevel,
+                degreeType,
+                year,
+                semester,
+                subject,
+                credit
+            })
+        });
+
+        if (res.ok) {
+            alert(subjectId ? "Subject Updated" : "Subject Created");
+
+            form.reset();
+            form.removeAttribute("data-id");
+            overlay.classList.remove("show");
+
+            location.reload();
+        } else {
+            alert("Operation Failed");
+        }
+    });
+    document.querySelectorAll(".edit-btn").forEach(button => {
+        button.addEventListener("click", () => {
+
+            overlay.classList.add("show");
+
+            form.dataset.id = button.dataset.id;
+
+            // Program
+            programLevelSelect.value = button.dataset.program;
+            programLevelSelect.dispatchEvent(new Event("change"));
+
+            // Degree
+            degreeTypeSelect.value = button.dataset.degree;
+            degreeTypeSelect.dispatchEvent(new Event("change"));
+
+            // Year
+            year.value = button.dataset.year;
+            year.dispatchEvent(new Event("change"));
+
+            // Semester
+            semester.value = button.dataset.semester;
+
+            // Other fields
+            subject.value = button.dataset.subject;
+            credit.value = button.dataset.credit;
+
+            form.querySelector(".panel-button").textContent = "Update Subject";
+        });
+    });
+    document.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", async () => {
+
+            if (!confirm("Delete this subject?")) return;
+
+            const res = await fetch("/hod/delete-subject", {
+                method: "DELETE",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    subjectId: button.dataset.id,
+                    programLevel: button.dataset.program,
+                    degreeType: button.dataset.degree,
+                    year: button.dataset.year,
+                    semester: button.dataset.semester
+                })
+            });
+
+            if (res.ok) {
+                button.closest("tr").remove();
+            } else {
+                alert("Failed");
+            }
+        });
+    });
+</script>
+
+</html>

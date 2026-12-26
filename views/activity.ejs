@@ -1,0 +1,37 @@
+<div class="activity-card card">
+    <h4>Recent Activities</h4>
+
+    <% if (activities.length > 0) { %>
+
+        <% activities.forEach(activity => { %>
+            <div class="activity-item">
+                <p><%= activity.message %></p>
+                <small><%= activity.createdAt.toLocaleString() %></small>
+                <hr>
+            </div>
+        <% }) %>
+
+    <% } else { %>
+
+        <p>No recent activities.</p>
+
+    <% } %>
+
+    <% if (totalPages > 1) { %>
+
+        <div class="pagination">
+
+            <% if (page > 1) { %>
+                <a href="?page=<%= page - 1 %>">Previous</a>
+            <% } %>
+
+            <span><%= page %> / <%= totalPages %></span>
+
+            <% if (page < totalPages) { %>
+                <a href="?page=<%= page + 1 %>">Next</a>
+            <% } %>
+
+        </div>
+
+    <% } %>
+</div>

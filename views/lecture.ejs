@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/sidebarToggle.js"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/hod/assignSubject.js"></script>
+    <script defer src="/js/hod/lectureForm.js"></script>
+    <script defer src="/js/hod/dailyLecture.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar">
+            <%-include('teacherSidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <h2>HoD Command Center</h2>
+                        <h3>Overview of institutional growth and daily operations</h3>
+                        <div class="admin-info">
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Today's Lecture</h2>
+                                    <h3>
+                                        <%=todayLectures%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo1">
+                                    <img src="/assets/icon/students.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Completed</h2>
+                                    <h3>
+                                        <%=completed%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo2">
+                                    <img src="/assets/icon/classroom.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Cancelled</h2>
+                                    <h3>
+                                        <%=cancelled%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo3">
+                                    <img src="/assets/icon/cancel.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>PostPone</h2>
+                                    <h3>
+                                        <%=postPone%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo4">
+                                    <img src="/assets/icon/upcoming.svg" alt="student">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row-container">
+                        <div class="col-container-1">
+                            <div class="live-lecture card">
+                                <div class="schedule-header">
+                                    <div class="today">
+                                        <h4>Today's Schedule</h4>
+                                        <h4>
+                                            <%=today%> , <%=date%>
+                                                    <%=month%>
+                                        </h4>
+                                    </div>
+                                    <div class="filter-bar">
+                                        <div class="filter-section">
+                                            <h4>Program</h4>
+                                            <div id="program-pills" class="pill-group"></div>
+                                        </div>
+
+                                        <div class="filter-section">
+                                            <h4>Degree</h4>
+                                            <div id="degree-pills" class="pill-group"></div>
+                                        </div>
+
+                                        <div class="filter-section">
+                                            <h4>Year</h4>
+                                            <div id="year-pills" class="pill-group"></div>
+                                        </div>
+
+                                        <div class="filter-section">
+                                            <h4>Semester</h4>
+                                            <div id="semester-pills" class="pill-group"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="timeline"></div>
+                            </div>
+                            <div class="teacher-lecture card">
+                                <h4>Active Faculty Status</h4>
+                                <table id="subject-table">
+                                    <tr>
+                                        <th>Faculty Name</th>
+                                        <th>Designation</th>
+                                        <th>Status</th>
+                                        <th>Subject</th>
+                                        <th>Action</th>
+                                    </tr>
+                                    <% activeFaculty.forEach(teacher=>{ %>
+                                        <%teacher.subjects.forEach(sub=>{%>
+                                            <tr>
+                                                <td>
+                                                    <%=teacher.name %>
+                                                </td>
+                                                <td>
+                                                    <%=teacher.roleAssign %>
+                                                </td>
+                                                <td>
+                                                    <%=teacher.status %>
+                                                </td>
+                                                <td>
+                                                    <%=sub.subjectName%>
+                                                </td>
+                                                <td>
+                                                    <button type="button" class="buttons views">View</button>
+                                                </td>
+                                            </tr>
+                                            <%})%>
+                                                <% }) %>
+
+                                </table>
+                            </div>
+                            <div class="attendance-modal-overlay">
+                                <div class="faculty-profile card">
+                                    <h4>Faculty Profile Card</h4>
+                                    <div class="faculty-image">
+                                        <img src="../assets/user.png" alt="profile" width="100">
+                                    </div>
+                                    <% activeFaculty.forEach(teacher=>{ %>
+                                        <div class="faculty-description">
+                                            <div class="profile-info">
+                                                <h3>Faculty ID</h3>
+                                                <h2>
+                                                    <%=teacher.teacherId%>
+                                                </h2>
+                                            </div>
+                                            <div class="profile-info">
+                                                <h3>Faculty Name</h3>
+                                                <h2>
+                                                    <%=teacher.name%>
+                                                </h2>
+                                            </div>
+                                            <div class="profile-info">
+                                                <h3>Email</h3>
+                                                <h2>
+                                                    <%=teacher.email%>
+                                                </h2>
+                                            </div>
+                                            <div class="profile-info">
+                                                <h3>Qualification</h3>
+                                                <h2>
+                                                    <%=teacher.qualification%>
+                                                </h2>
+                                            </div>
+                                            <div class="profile-info">
+                                                <h3>Phone</h3>
+                                                <h2>
+                                                    <%=teacher.phoneNumber%>
+                                                </h2>
+                                            </div>
+                                            <div class="profile-info">
+                                                <h3>Employment Type</h3>
+                                                <h2>
+                                                    <%=teacher.roleAssign%>
+                                                </h2>
+                                            </div>
+                                            <div class="profile-info">
+                                                <h3>Date of Joining</h3>
+                                                <h2>Today</h2>
+                                            </div>
+                                        </div>
+                                        <% }) %>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-container-2">
+                            <div class="card">
+                                <h4>Assign Lecture</h4>
+                                <form id="assign-lecture">
+                                    <div class="admin-field">
+                                        <label for="faculty">Faculty Member</label>
+                                        <select name="faculty" id="faculty"></select>
+                                    </div>
+                                    <div class="input-groups">
+                                        <div class="admin-field">
+                                            <label for="programLevel">Program</label>
+                                            <select name="programLevel" id="programLevel">
+                                            </select>
+                                        </div>
+                                        <div class="admin-field">
+                                            <label for="degreeType">Degree</label>
+                                            <select name="degreeType" id="degreeType">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="input-groups">
+                                        <div class="admin-field">
+                                            <label for="year">Year</label>
+                                            <select name="year" id="year">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="admin-field">
+                                            <label for="semester">Semester</label>
+                                            <select name="semester" id="semester">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="admin-field">
+                                        <label for="subjects">Subject</label>
+                                        <select name="subjects" id="subjects"></select>
+                                    </div>
+                                    <div class="admin-field">
+                                        <button class="panel-button" type="submit">Assign Now</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="activity-card card">
+                                <h4>Pending Requests</h4>
+                                <% if (requests.length===0) { %>
+                                    <p>No pending requests.</p>
+                                    <% } else { %>
+
+                                        <% requests.forEach(request=> { %>
+
+                                            <div class="request-card">
+
+                                                <div class="request-header">
+                                                    <h5>
+                                                        <%= request.requestType %> Request
+                                                    </h5>
+
+                                                    <span class="status pending">
+                                                        <%= request.status %>
+                                                    </span>
+                                                </div>
+
+                                                <p>
+                                                    Faculty :
+                                                    <strong>
+                                                        <%= request.faculty_id.name %>
+                                                    </strong>
+                                                </p>
+
+                                                <p>
+                                                    Reason :
+                                                    <%= request.reason %>
+                                                </p>
+
+                                                <p>
+                                                    Requested :
+                                                    <%= request.requestedDate.toLocaleDateString("en-GB") %>
+                                                </p>
+
+                                                <button class="approve-btn" data-id="<%= request._id %>">
+                                                    Approve
+                                                </button>
+
+                                                <button class="reject-btn" data-id="<%= request._id %>">
+                                                    Reject
+                                                </button>
+
+                                            </div>
+
+                                            <% }) %>
+
+                                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script id="course-data" type="application/json">
+    <%- JSON.stringify(course) %>
+</script>
+    <script id="subject-data" type="application/json">
+    <%- JSON.stringify(subjects) %>
+</script>
+    <script id="faculty-data" type="application/json">
+    <%- JSON.stringify(activeFaculty) %>
+</script>
+    <script type="application/json">
+    hello
+</script>
+</body>
+<script>
+    const overlay = document.querySelector(".attendance-modal-overlay");
+    const modal = document.querySelector(".attendance-modal");
+
+    document.getElementById("subject-table").addEventListener("click", (e) => {
+        const btn = e.target.closest(".views");
+        if (!btn) return;
+        overlay.classList.add("active");
+    });
+
+    overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) {
+            overlay.classList.remove("active");
+        }
+    });
+    document.getElementById("assign-lecture").addEventListener("submit", async (event) => {
+        try {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const faculty = formData.get("faculty")
+            const semester = formData.get("semester")
+            const assignSubject = formData.get("subjects")
+            const res = await fetch("/hod/assign-subject", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ faculty, semester, assignSubject })
+            })
+            if (res.ok) {
+                alert("Subject Assign Successfully")
+            }
+        } catch (error) {
+            alert("Server Error")
+        }
+    })
+    document.addEventListener("click", async (e) => {
+        try {
+            const approve = e.target.closest(".approve-btn");
+            const reject = e.target.closest(".reject-btn");
+
+            if (!approve && !reject) return;
+
+            const requestId = (approve || reject).dataset.id;
+
+            const url = approve
+                ? `/hod/lecture/${requestId}/approve`
+                : `/hod/lecture/${requestId}/reject`;
+
+            const res = await fetch(url, {
+                method: "PUT"
+            });
+
+            const data = await res.json();
+
+            alert(data.message);
+
+            if (res.ok) {
+                location.reload();
+            }
+        } catch (error) {
+            alert("Server Error")
+        }
+    });
+</script>
+
+</html>

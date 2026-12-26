@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Schedule</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script defer src="/js/logout.js"></script>
+    <script defer src="/js/globalSearch.js"></script>
+    <script defer src="/js/faculty/lectureRequest.js"></script>
+    <script defer src="/js/faculty/dailySchedule.js"></script>
+</head>
+
+<body>
+    <div class="hod-container">
+        <div class="sidebar">
+            <%-include('facultySidebar.ejs') %>
+        </div>
+        <div class="layout">
+            <div class="navbar-container">
+                <%-include('navbar.ejs') %>
+            </div>
+            <div class="content ">
+                <div class="info-bar">
+                    <div class="info-card card">
+                        <div class="subject-info">
+                            <div class="subject-head overlay-container">
+                                <h2>Daily Schedule Management Center</h2>
+                                <h3>Overview of daily schedule status</h3>
+                            </div>
+                        </div>
+                        <div class="admin-info">
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Today Lecture</h2>
+                                    <h3>
+                                        <%=todayLec%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo1">
+                                    <img src="/assets/icon/students.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Completed Lectures</h2>
+                                    <h3>
+                                        <%=completedLectures%>/<%=todayLec%>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo2">
+                                    <img src="/assets/icon/classroom.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Avg. Attendace</h2>
+                                    <h3><%=attendancePercentage%>%</h3>
+                                </div>
+                                <div class="info-logo logo3">
+                                    <img src="/assets/icon/teachers.svg" alt="student">
+                                </div>
+                            </div>
+                            <div class="box">
+                                <div class="info">
+                                    <h2>Leave Balance</h2>
+                                    <h3>
+                                        <%=leaveBal?leaveBal:0 %>
+                                    </h3>
+                                </div>
+                                <div class="info-logo logo4">
+                                    <img src="/assets/icon/cancel.svg" alt="student">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row-container">
+                        <div class="subject-table">
+                            <div class="card ">
+                                <div class="schedule-header">
+                                    <div class="today">
+                                        <h4>Today's Schedule</h4>
+                                        <h4>
+                                            <%=today%> , <%=date%>
+                                                    <%=month%>
+                                        </h4>
+                                    </div>
+                                </div>
+                                <div class="option-feature">
+                                    <div class="options">
+                                        <div class="toggle-option"></div>
+                                        <div class="option">All</div>
+                                        <div class="option">InComplete</div>
+                                        <div class="option">Complete</div>
+                                    </div>
+                                </div>
+                                <div class="timetable-grid " id="timetable-list">
+
+                                    <% lectures.forEach(tt=> { %>
+                                        <div class="timetable-card ">
+                                            <div class="time-table-heading">
+                                                <h3>
+                                                    <%= tt.subject_id.degreeType %>
+                                                        <%=course.courseName %> /
+                                                            <% if (tt.subject_id.semester % 2===0) { %>
+                                                                Even Semester
+                                                                <% } else { %>
+                                                                    Odd Semester
+                                                                    <% } %>
+                                                </h3>
+                                                <span class="status" data-status="<%= tt.sessionStatus %>">
+                                                    <%= tt.sessionStatus %>
+                                                </span>
+                                            </div>
+                                            <div class="exam-info">
+                                                <h5>Academic Year 2026-2027</h5>
+                                                <h3>
+                                                    <%= tt.subject_id.subjectName %>
+                                                </h3>
+                                            </div>
+
+                                            <div class="lecture-table-info">
+                                                <div class="lecture-table-card table-card">
+                                                    <h2>Hall</h2>
+                                                    <h3>
+                                                        <%= tt.hall_id.hallName %>
+                                                    </h3>
+                                                </div>
+                                                <div class="lecture-table-card table-card">
+                                                    <h2>Time</h2>
+                                                    <h3>
+                                                        <%= tt.slot_id.startTime %> - <%= tt.slot_id.endTime %>
+                                                    </h3>
+                                                </div>
+                                                <div class="lecture-table-card table-card">
+                                                    <h2>Lecture Type</h2>
+                                                    <h3>
+                                                        <%= tt.lectureType %>
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <div class="exam-actions">
+                                                <% if(tt.sessionStatus==="Scheduled" ){ %>
+
+                                                    <button class="record-btn" data-id="<%= tt._id %>">
+                                                        Start Lecture
+                                                    </button>
+
+                                                    <% } %>
+
+                                                        <% if(tt.sessionStatus==="Ongoing" ){ %>
+
+                                                            <button class="end-btn" data-session="<%= tt.sessionId %>"
+                                                                data-id="<%= tt._id %>">
+                                                                End Lecture
+                                                            </button>
+
+                                                            <% } %>
+                                                                <% if(tt.sessionStatus==="Completed" ){ %>
+
+                                                                    <button disabled>
+                                                                        Lecture Completed
+                                                                    </button>
+
+                                                                    <% } %>
+                                                                        <div class="action-grid">
+                                                                            <button class="cancel-btn"
+                                                                                data-id="<%= tt._id %>"
+                                                                                data-session="<%= tt.sessionId %>">
+                                                                                Cancel
+                                                                            </button>
+                                                                            <button class="postpone-btn"
+                                                                                data-id="<%= tt._id %>"
+                                                                                data-session="<%= tt.sessionId %>">
+                                                                                PostPone
+                                                                            </button>
+                                                                        </div>
+                                            </div>
+
+                                        </div>
+                                        <% }) %>
+                                            <div class="modal-overlay" id="cancelModal">
+                                                <div class="small-modal card">
+
+                                                    <h3>Cancel Lecture</h3>
+
+                                                    <form id="cancelForm">
+
+                                                        <input type="hidden" class="cancelLectureId">
+                                                        <input type="hidden" class="cancelSessionId">
+
+                                                        <div class="admin-field">
+                                                            <label>Reason</label>
+                                                            <textarea class="cancelReason" rows="4"
+                                                                placeholder="Enter reason..." required>
+                </textarea>
+                                                        </div>
+
+                                                        <div class="button-option">
+                                                            <div class="admin-field">
+                                                                <button class="buttons" type="submit">Send
+                                                                    Request</button>
+                                                            </div>
+                                                            <div class="admin-field">
+                                                                <button class="buttons" type="button"
+                                                                    id="closeCancelModal">
+                                                                    Close
+                                                                </button>
+                                                            </div>
+                                                        </div>
+
+                                                    </form>
+
+                                                </div>
+                                            </div>
+                                            <div class="modal-overlay" id="postponeModal">
+
+                                                <div class="small-modal card">
+
+                                                    <h3>Request Lecture Postponement</h3>
+
+                                                    <form id="postponeForm">
+
+                                                        <input type="hidden" id="lectureId">
+
+                                                        <input type="hidden" id="sessionId">
+
+                                                        <div class="admin-field">
+
+                                                            <label for="requestedDate">New Date</label>
+
+                                                            <input type="date" id="requestedDate" name="requestedDate"
+                                                                required>
+
+                                                        </div>
+
+                                                        <div class="admin-field ">
+
+                                                            <label for="reason">Reason</label>
+
+                                                            <textarea id="reason" rows="4" name="reason" required>
+                                                            </textarea>
+                                                        </div>
+                                                        <div class="admin-field">
+                                                            <button class="panel-button" type="submit">Send
+                                                                Request</button>
+                                                        </div>
+
+                                                    </form>
+
+                                                </div>
+
+                                            </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-container-2">
+                            <%-include('activity.ejs') %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+<script>
+    const options = document.querySelectorAll(".option");
+    const toggle = document.querySelector(".toggle-option");
+    const cards = document.querySelectorAll(".timetable-card");
+    options.forEach((option, index) => {
+        option.addEventListener("click", () => {
+            document.querySelector(".option.active")?.classList.remove("active");
+            option.classList.add("active");
+
+            toggle.style.transform = `translateX(${index * 150}px)`;
+
+            cards.forEach(card => {
+                const status = card.querySelector("[data-status]").dataset.status;
+                if (index === 1) {
+                    card.style.display = status === "Scheduled" || status === "Ongoing" ? "" : "none";
+                } else if (index === 2) {
+                    card.style.display = status === "Completed" ? "" : "none";
+                } else {
+                    card.style.display = "";
+                }
+            });
+        })
+    })
+    cards.forEach(card => {
+        const statusElement = card.querySelector("[data-status]");
+        const sessionId = card.querySelector("[data-session]").dataset.session;
+        const status = statusElement.dataset.status;
+        if (status === "Scheduled") {
+            statusElement.style.backgroundColor = "#737373"
+        }
+        else if (status === "Ongoing") {
+            statusElement.style.backgroundColor = "#ffd35B";
+            const actionGrid = card.querySelector(".action-grid");
+            actionGrid.gridTemplateColumns="1fr"
+            actionGrid.innerHTML = `
+            <button><a href="/teacher/attendance/${sessionId}">
+             Take Attendance
+            </a>
+            </button>`;
+        }
+        else if (status === "Completed") {
+            card.querySelector(".action-grid")?.remove();
+            card.querySelector(".exam-actions").style.gridTemplateColumns = "1fr"
+            statusElement.style.backgroundColor = "#73c088"
+        }
+    });
+    const cancelModal = document.getElementById("cancelModal");
+
+    document.addEventListener("click", (e) => {
+
+        const btn = e.target.closest(".cancel-btn");
+
+        if (!btn) return;
+
+        cancelModal.classList.add("show");
+
+        document.querySelector(".cancelLectureId").value =
+            btn.dataset.id;
+
+    });
+    document.getElementById("closeCancelModal").addEventListener("click", () => {
+
+            cancelModal.classList.remove("show");
+
+        });
+    const modal = document.getElementById("postponeModal");
+
+    document.addEventListener("click", (e) => {
+        if (!e.target.classList.contains("postpone-btn")) return;
+        document.getElementById("lectureId").value =
+            e.target.dataset.id;
+        modal.classList.add("show");
+    });
+</script>
+
+</html>
